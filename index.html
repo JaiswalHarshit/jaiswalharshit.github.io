@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harshit Jaiswal — Lead Software Engineer</title>
-  <meta name="description" content="Harshit Jaiswal — Lead Software Engineer with 6.5+ years architecting scalable, multi-tenant SaaS applications, Java/Spring Boot microservices, GCP cloud infrastructure, and autonomous AI/Agentic SDLC workflows." />
+  <meta name="description" content="Harshit Jaiswal — Lead Software Engineer specializing in Java, Spring Boot, Google Cloud Platform (GCP), enterprise security, and autonomous AI/Agentic SDLC workflows." />
   <meta name="author" content="Harshit Jaiswal" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF'%3EHJ%3C/text%3E%3C/svg%3E" />
 
-  <!-- Prevent theme flash: apply saved override or local time-based dark mode before first paint -->
+  <!-- Apply saved theme override or local time-based Dark Mode (6 PM - 6 AM) before first paint -->
   <script>
     (function () {
       try {
@@ -32,12 +32,14 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- True top-of-page scroll anchor (outside sticky header) -->
+  <div id="page-top" tabindex="-1"></div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Sticky Header & Navigation -->
-  <header class="site-header" id="top">
+  <!-- Sticky Header -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#career" class="brand" aria-label="Harshit Jaiswal Home">
+      <a href="#page-top" class="brand js-scroll-top" aria-label="Harshit Jaiswal Home">
         <span class="brand-mark" aria-hidden="true">HJ</span>
         <span class="brand-text">
           <span class="brand-name">Harshit Jaiswal</span>
@@ -48,62 +50,27 @@
       <nav class="header-controls" aria-label="Primary navigation">
         <!-- Dual-Mode SPA View Switcher -->
         <div class="view-switcher" role="tablist" aria-label="Profile Mode">
-          <button
-            type="button"
-            class="view-tab is-active"
-            id="tab-career"
-            role="tab"
-            aria-selected="true"
-            aria-controls="view-career"
-            data-view="career"
-          >
+          <button type="button" class="view-tab is-active" id="tab-career" role="tab" aria-selected="true" aria-controls="view-career" data-view="career">
             Career
           </button>
-          <button
-            type="button"
-            class="view-tab"
-            id="tab-personal"
-            role="tab"
-            aria-selected="false"
-            aria-controls="view-personal"
-            data-view="personal"
-          >
+          <button type="button" class="view-tab" id="tab-personal" role="tab" aria-selected="false" aria-controls="view-personal" data-view="personal">
             Personal
           </button>
         </div>
 
-        <!-- Theme Override Toggle -->
-        <button
-          type="button"
-          class="icon-btn"
-          id="theme-toggle"
-          aria-label="Toggle color theme"
-          title="Switch theme"
-        >
-          <!-- Sun Icon (shown in Dark Mode) -->
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Switch theme">
           <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
+            <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon Icon (shown in Light Mode) -->
           <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
-        <!-- Compact Header Resume CTA -->
-        <a
-          href="assets/Harshit_Jaiswal_Resume.pdf"
-          download="Harshit_Jaiswal_Resume.pdf"
-          class="btn btn-primary btn-sm header-resume-btn"
-        >
+        <!-- Header Resume Download -->
+        <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-primary btn-sm header-resume-btn">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -114,16 +81,16 @@
       </nav>
     </div>
 
-    <!-- Sub-navigation for Career sections -->
+    <!-- Career Section Subnav (Skills placed first) -->
     <div class="subnav-wrap" id="career-subnav">
       <div class="container">
         <nav class="subnav" aria-label="Career sections">
-          <a href="#experience" class="subnav-link">Experience</a>
-          <a href="#certifications" class="subnav-link">Certifications</a>
-          <a href="#projects" class="subnav-link">Projects</a>
           <a href="#skills" class="subnav-link">Skills</a>
+          <a href="#impact" class="subnav-link">Impact</a>
+          <a href="#experience" class="subnav-link">Experience</a>
+          <a href="#projects" class="subnav-link">Projects</a>
           <a href="#awards" class="subnav-link">Awards</a>
-          <a href="#education" class="subnav-link">Education</a>
+          <a href="#background" class="subnav-link">Background</a>
           <a href="#contact" class="subnav-link">Contact</a>
         </nav>
       </div>
@@ -136,35 +103,28 @@
          ====================================================== -->
     <div id="view-career" class="spa-view is-active" role="tabpanel" aria-labelledby="tab-career">
 
-      <!-- 1. HERO & SUMMARY -->
+      <!-- HERO + VISUAL BENTO DASHBOARD -->
       <section class="hero section" aria-labelledby="hero-heading">
         <div class="container">
-          <div class="hero-grid reveal">
+          <div class="hero-top reveal">
             <div class="hero-copy">
               <div class="hero-eyebrow mono">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span>Noida / Delhi NCR, India</span>
                 <span class="sep" aria-hidden="true">/</span>
-                <span>3x Google Cloud Certified</span>
+                <span>6.5+ Yrs @ UKG</span>
               </div>
 
               <h1 id="hero-heading" class="hero-title">
-                Harshit Jaiswal
-                <span class="pronouns mono">(He/Him)</span>
+                Harshit Jaiswal <span class="pronouns mono">(He/Him)</span>
               </h1>
-
-              <p class="hero-subtitle">Lead Software Engineer</p>
-
-              <p class="hero-summary">
-                Lead Software Engineer with <strong>6.5+ years</strong> of experience architecting scalable, multi-tenant SaaS applications and distributed microservices using <strong>Java, Spring Boot, and Google Cloud Platform (GCP)</strong>. 3x Google Cloud Certified (Professional Cloud Architect, Generative AI Leader, Associate Cloud Engineer) with a proven track record in enterprise security, 24/7 production reliability, and building autonomous AI/Agentic SDLC workflows.
+              <p class="hero-subtitle">Lead Software Engineer &middot; 3x Google Cloud Certified</p>
+              <p class="hero-pitch">
+                Architecting multi-tenant <strong>Java / Spring Boot &amp; GCP</strong> microservices, enterprise security, and autonomous <strong>AI / Agentic SDLC</strong> workflows at scale.
               </p>
 
               <div class="hero-actions">
-                <a
-                  href="assets/Harshit_Jaiswal_Resume.pdf"
-                  download="Harshit_Jaiswal_Resume.pdf"
-                  class="btn btn-primary"
-                >
+                <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-primary">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -177,405 +137,245 @@
                     <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                   </svg>
-                  <span>Email Me</span>
+                  <span>Email</span>
                 </a>
-              </div>
-
-              <div class="social-row" aria-label="External profiles">
-                <a href="https://www.linkedin.com/in/harshit-jaiswal-089370159" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <a href="https://www.linkedin.com/in/harshit-jaiswal-089370159" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                     <rect width="4" height="12" x="2" y="9"></rect>
                     <circle cx="4" cy="4" r="2"></circle>
                   </svg>
-                  <span>LinkedIn</span>
                 </a>
-                <a href="https://github.com/JaiswalHarshit" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <a href="https://github.com/JaiswalHarshit" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub" title="GitHub">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
                     <path d="M9 18c-4.51 2-5-2-7-2"></path>
                   </svg>
-                  <span>GitHub</span>
                 </a>
-                <a href="https://www.hackerrank.com/jaiswalharshit98" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <a href="https://www.hackerrank.com/jaiswalharshit98" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="HackerRank" title="HackerRank">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
                   </svg>
-                  <span>HackerRank</span>
                 </a>
               </div>
             </div>
 
             <div class="hero-avatar-col">
               <div class="avatar-frame" id="avatar-frame">
-                <img
-                  src="assets/profile.png"
-                  alt="Harshit Jaiswal profile illustration"
-                  class="avatar-img"
-                  width="240"
-                  height="240"
-                  loading="eager"
-                  decoding="async"
-                />
+                <img src="assets/profile.png" alt="Harshit Jaiswal profile illustration" class="avatar-img" width="210" height="210" loading="eager" decoding="async" />
                 <span class="avatar-fallback" aria-hidden="true">HJ</span>
               </div>
             </div>
           </div>
 
-          <!-- Impact Metrics Bar -->
-          <div class="metrics-grid" aria-label="Key career highlights">
-            <article class="metric-card reveal">
-              <span class="metric-value mono">6.5+</span>
-              <span class="metric-label">Years Experience</span>
-              <span class="metric-sub">Java, Spring Boot &amp; GCP SaaS</span>
+          <!-- BENTO METRICS DASHBOARD (Pure SVG + CSS Graphs) -->
+          <div class="bento-grid" aria-label="Visual career metrics">
+            <!-- Bento 1: SDLC Gauge Ring -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <span class="bento-kicker mono">Agentic SDLC</span>
+                <span class="bento-pill mono">4 Teams</span>
+              </div>
+              <div class="gauge-row">
+                <svg class="radial-gauge" viewBox="0 0 88 88" aria-hidden="true">
+                  <circle class="gauge-track" cx="44" cy="44" r="36"></circle>
+                  <circle class="gauge-fill" cx="44" cy="44" r="36" data-percent="80"></circle>
+                </svg>
+                <div class="gauge-copy">
+                  <div class="bento-big mono">80%</div>
+                  <div class="bento-label">Authoring Time Saved</div>
+                  <div class="bento-sub">Claude Code HLD/LLD &amp; JUnit agents</div>
+                </div>
+              </div>
             </article>
-            <article class="metric-card reveal">
-              <span class="metric-value mono">3x</span>
-              <span class="metric-label">GCP Certified</span>
-              <span class="metric-sub">Architect, GenAI Leader &amp; ACE</span>
+
+            <!-- Bento 2: API Throughput Multiplier -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <span class="bento-kicker mono">Scale &amp; Speed</span>
+                <span class="bento-pill mono">+150%</span>
+              </div>
+              <div class="bento-big mono">2.5x <span class="bento-unit">API Throughput</span></div>
+              <div class="compare-bars" aria-hidden="true">
+                <div class="compare-row">
+                  <span class="mono">Before</span>
+                  <div class="bar-track"><div class="bar-fill is-muted" style="--target: 40%"></div></div>
+                  <span class="mono">1.0x</span>
+                </div>
+                <div class="compare-row">
+                  <span class="mono">After</span>
+                  <div class="bar-track"><div class="bar-fill is-accent" style="--target: 100%"></div></div>
+                  <span class="mono">2.5x</span>
+                </div>
+              </div>
+              <div class="bento-sub">Enterprise Scheduling &amp; HCM integration</div>
             </article>
-            <article class="metric-card reveal">
-              <span class="metric-value mono">150%</span>
-              <span class="metric-label">API Throughput Boost</span>
-              <span class="metric-sub">2.5x performance for enterprise scale</span>
+
+            <!-- Bento 3: Security & Reliability Mini-Chart -->
+            <article class="bento-card reveal">
+              <div class="bento-head">
+                <span class="bento-kicker mono">AppSec &amp; SRE</span>
+                <span class="bento-pill mono">Top 10 FY26</span>
+              </div>
+              <div class="mini-bars">
+                <div class="mini-bar-item">
+                  <div class="mini-bar-top"><span>Critical Issues Fixed</span><strong class="mono">99%</strong></div>
+                  <div class="bar-track"><div class="bar-fill is-emerald" style="--target: 99%"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-top"><span>Ransomware RTO Cut</span><strong class="mono">80%</strong></div>
+                  <div class="bar-track"><div class="bar-fill is-accent" style="--target: 80%"></div></div>
+                </div>
+                <div class="mini-bar-item">
+                  <div class="mini-bar-top"><span>Black Duck Reduced</span><strong class="mono">70%</strong></div>
+                  <div class="bar-track"><div class="bar-fill is-amber" style="--target: 70%"></div></div>
+                </div>
+              </div>
             </article>
-            <article class="metric-card reveal">
-              <span class="metric-value mono">80%</span>
-              <span class="metric-label">SDLC Time Saved</span>
-              <span class="metric-sub">Autonomous Claude Code agents (4 teams)</span>
+
+            <!-- Bento 4: Clickable 3x GCP Certifications -->
+            <article class="bento-card bento-certs reveal">
+              <div class="bento-head">
+                <span class="bento-kicker mono">Google Cloud</span>
+                <span class="bento-pill mono">3x Certified</span>
+              </div>
+              <div class="cert-chips">
+                <button type="button" class="cert-chip" data-cert="pca">
+                  <span class="cert-dot" aria-hidden="true"></span>
+                  <span class="cert-chip-text">
+                    <strong>Professional Cloud Architect</strong>
+                    <span class="mono">Click to inspect &rarr;</span>
+                  </span>
+                </button>
+                <button type="button" class="cert-chip" data-cert="genai">
+                  <span class="cert-dot is-purple" aria-hidden="true"></span>
+                  <span class="cert-chip-text">
+                    <strong>Generative AI Leader</strong>
+                    <span class="mono">Click to inspect &rarr;</span>
+                  </span>
+                </button>
+                <button type="button" class="cert-chip" data-cert="ace">
+                  <span class="cert-dot is-emerald" aria-hidden="true"></span>
+                  <span class="cert-chip-text">
+                    <strong>Associate Cloud Engineer</strong>
+                    <span class="mono">Click to inspect &rarr;</span>
+                  </span>
+                </button>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 2. EXPERIENCE (UKG PROGRESSION TIMELINE) -->
+      <!-- ======================================================
+           01. SKILLS & TECHNOLOGIES (MOVED HIGHER UP + SVG ICONS)
+           ====================================================== -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="section-kicker mono">01 / Technical Stack</span>
+              <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
+            </div>
+
+            <div class="pill-tabs" role="tablist" aria-label="Skill categories" id="skill-tabs">
+              <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-skill-tab="backend">Backend &amp; Systems</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="cloud">GCP &amp; DevOps</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="ai">AI &amp; Agentic</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="security">Security &amp; SRE</button>
+              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="frontend">Frontend &amp; Tools</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Skill Cards + Secondary Chips rendered by js/app.js with inline SVG icons -->
+          <div id="skills-stage" class="skills-stage reveal" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           02. INTERACTIVE ENGINEERING IMPACT GRAPH (PURE SVG/CSS)
+           ====================================================== -->
+      <section class="section" id="impact" aria-labelledby="impact-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono">02 / Measurable Outcomes</span>
+            <h2 id="impact-heading" class="section-title">Engineering Impact Chart</h2>
+          </div>
+
+          <div class="impact-shell reveal">
+            <div class="impact-chart" id="impact-chart" role="list" aria-label="Quantified engineering achievements">
+              <!-- Populated & interactive via js/app.js -->
+            </div>
+            <aside class="impact-detail" id="impact-detail" aria-live="polite">
+              <!-- Active metric details -->
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           03. EXPERIENCE — INTERACTIVE UKG STEPPER + IMPACT TILES
+           ====================================================== -->
       <section class="section" id="experience" aria-labelledby="experience-heading">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker mono">01 / Career Trajectory</span>
-            <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="section-kicker mono">03 / Career Progression</span>
+              <h2 id="experience-heading" class="section-title">Ultimate Kronos Group (UKG)</h2>
+            </div>
+            <span class="tenure-pill mono">Aug 2020 &ndash; Present &middot; Noida (Hybrid)</span>
           </div>
 
-          <div class="company-card reveal">
-            <div class="company-header">
-              <div class="company-title-group">
-                <div class="company-badge mono" aria-hidden="true">UKG</div>
-                <div>
-                  <h3 class="company-name">Ultimate Kronos Group (UKG)</h3>
-                  <p class="company-meta">Noida (Hybrid) <span class="sep">&middot;</span> Full-time Progression</p>
-                </div>
-              </div>
-              <span class="company-tenure mono">August 2020 &ndash; Present</span>
-            </div>
-
-            <div class="timeline">
-              <!-- Role 1 -->
-              <article class="timeline-item reveal">
-                <div class="timeline-marker is-current" aria-hidden="true"></div>
-                <div class="timeline-content">
-                  <div class="role-header">
-                    <h4 class="role-title">Lead Software Engineer</h4>
-                    <span class="role-dates mono">January 2025 &ndash; Present</span>
-                  </div>
-                  <ul class="role-list">
-                    <li>Led as a Unified Engineer in the Integration Team designing, developing, maintaining, and testing Scheduling products deployed on Google Cloud Platform and managing unification with HCM products for a seamless Suite Experience for large enterprise customers.</li>
-                    <li>Built end-to-end SDLC autonomous agents and skills leveraging <strong>Claude Code</strong>, automating HLD/LLD designs, customer issue triage, automated test plans, and JUnit generation—adopted across <strong>4 teams</strong>, cutting HLD/LLD and unit test authoring time by <strong>80%</strong>.</li>
-                    <li>Served as an active member of the <strong>AI Tiger Team</strong>, orchestrating cross-team adoption, tooling best practices, and practical generative AI workflows across engineering teams.</li>
-                    <li>Ranked <strong>Top 10 in FY26 UKG Security Tournament</strong> and serving on the <strong>UKG Security Advisory Committee</strong>.</li>
-                    <li>Commanded <strong>24/7 PagerDuty</strong> on-call shifts, spearheading root-cause analyses (RCAs) and deploying rapid hotfixes for critical production customer escalations.</li>
-                    <li>Served as <strong>Scrum Master</strong> for a 10-member Agile team, driving sprint velocity and ceremony execution while consistently delivering high-quality code with <strong>Zero Regressions</strong>.</li>
-                    <li>Designed and implemented product features boosting <strong>API throughput by 150% (2.5x)</strong> and strengthening system stability for large enterprise customers, driving higher CSAT.</li>
-                    <li>Secured <strong>1st Place</strong> at the Aspire Customer Conference Hackathon 2025, <strong>Rank 1 (FY25)</strong> and Top 10 (FY24) on the Innovation Leaderboard, and multiple internal Hackathon awards.</li>
-                    <li>Selected as an <strong>APAC Brand Champion</strong> and earned the Brand Champions Special Recognition Award.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <!-- Role 2 -->
-              <article class="timeline-item reveal">
-                <div class="timeline-marker" aria-hidden="true"></div>
-                <div class="timeline-content">
-                  <div class="role-header">
-                    <h4 class="role-title">Senior Software Engineer</h4>
-                    <span class="role-dates mono">July 2022 &ndash; December 2024</span>
-                  </div>
-                  <ul class="role-list">
-                    <li>Engineered and scaled core Scheduling and HCM integration services, developing Scheduling products and managing unification with HCM products.</li>
-                    <li>Developed enterprise security and integration features including <strong>Multi-Factor Authentication (MFA)</strong>, <strong>Auth0</strong> compliance with Global Security Standards, and cross-product REST APIs reducing customer Time to Value (TTV).</li>
-                    <li>Managed the role of <strong>Sonar Captain</strong> in the team, reducing new Sonar issues to <strong>Zero</strong>, and ranked 38 out of 127 participants in the Suite Security Tournament 2023.</li>
-                    <li>Migrated enterprise customers to the <strong>SaaS Model on Google Cloud Platform</strong>.</li>
-                    <li>Fixed nearly <strong>99% of critical security issues</strong> in the product, resulting in a <strong>70% reduction</strong> in Black Duck security issues.</li>
-                    <li>Increased Customer Satisfaction by resolving Customer Escalations directly with high-quality fixes, reducing the CE backlog to <strong>Zero</strong> in Q2/Q3 FY21 and Q3 FY24.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <!-- Role 3 -->
-              <article class="timeline-item reveal">
-                <div class="timeline-marker" aria-hidden="true"></div>
-                <div class="timeline-content">
-                  <div class="role-header">
-                    <h4 class="role-title">Software Engineer</h4>
-                    <span class="role-dates mono">August 2020 &ndash; June 2022</span>
-                  </div>
-                  <ul class="role-list">
-                    <li>Migrated core platform services to a multi-tenant GCP environment and engineered high-performance REST APIs, reducing hosting costs and cutting service integration latency.</li>
-                    <li>Patched <strong>30+ critical vulnerabilities</strong> (Checkmarx / Black Duck) and configured CSP headers, neutralizing XSS risks and boosting AppSec compliance by <strong>25% for 100K+ daily users</strong> with zero downtime.</li>
-                    <li>Built automated Selenium/Serenity test suites and recovery utilities, boosting test coverage by <strong>50%</strong>, saving <strong>15+ QA hours per sprint</strong>, and cutting server recovery time (RTO) from ransomware attacks by <strong>80%</strong>.</li>
-                    <li>Collaborated directly on complex customer escalations, delivering rapid, high-quality fixes that measurably increased CSAT and system stability.</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
+          <!-- Clickable Career Progression Stepper -->
+          <div class="role-stepper reveal" role="tablist" aria-label="UKG roles" id="role-stepper">
+            <button type="button" class="role-step is-active" role="tab" aria-selected="true" data-role="lead">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-info">
+                <strong>Lead Software Engineer</strong>
+                <span class="mono">Jan 2025 &ndash; Present</span>
+              </span>
+            </button>
+            <button type="button" class="role-step" role="tab" aria-selected="false" data-role="senior">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-info">
+                <strong>Senior Software Engineer</strong>
+                <span class="mono">Jul 2022 &ndash; Dec 2024</span>
+              </span>
+            </button>
+            <button type="button" class="role-step" role="tab" aria-selected="false" data-role="se">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-info">
+                <strong>Software Engineer</strong>
+                <span class="mono">Aug 2020 &ndash; Jun 2022</span>
+              </span>
+            </button>
           </div>
+
+          <!-- Visual Impact Tiles + Optional Deep-Dive Drawer -->
+          <div id="role-stage" class="role-stage reveal" role="tabpanel"></div>
         </div>
       </section>
 
-      <!-- 3. CERTIFICATIONS -->
-      <section class="section" id="certifications" aria-labelledby="certs-heading">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker mono">02 / Cloud Credentials</span>
-            <h2 id="certs-heading" class="section-title">Google Cloud Certifications</h2>
-          </div>
-
-          <div class="certs-grid">
-            <article class="cert-card reveal">
-              <div class="cert-top">
-                <span class="cert-badge mono">Google Cloud</span>
-                <svg class="icon cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-              </div>
-              <h3 class="cert-title">Professional Cloud Architect</h3>
-              <p class="cert-desc">Certified for designing, developing, and managing robust, secure, scalable, and dynamic cloud solutions on GCP.</p>
-            </article>
-
-            <article class="cert-card reveal">
-              <div class="cert-top">
-                <span class="cert-badge mono">Google Cloud</span>
-                <svg class="icon cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
-                </svg>
-              </div>
-              <h3 class="cert-title">Generative AI Leader</h3>
-              <p class="cert-desc">Certified for driving practical Generative AI strategy, governance, and enterprise adoption in cloud solutions.</p>
-            </article>
-
-            <article class="cert-card reveal">
-              <div class="cert-top">
-                <span class="cert-badge mono">Google Cloud</span>
-                <svg class="icon cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </div>
-              <h3 class="cert-title">Associate Cloud Engineer</h3>
-              <p class="cert-desc">Certified for designing, deploying, and monitoring scalable, secure, and cost-effective cloud infrastructure.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. PROJECTS (FILTERABLE + PROGRESSIVE DISCLOSURE) -->
+      <!-- ======================================================
+           04. PROJECTS — COMPACT CLICKABLE TILES + MODAL
+           ====================================================== -->
       <section class="section" id="projects" aria-labelledby="projects-heading">
         <div class="container">
           <div class="section-header-row reveal">
             <div class="section-header">
-              <span class="section-kicker mono">03 / Innovation &amp; Builds</span>
-              <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+              <span class="section-kicker mono">04 / Innovation &amp; Builds</span>
+              <h2 id="projects-heading" class="section-title">Projects</h2>
             </div>
 
-            <div class="filter-bar" role="group" aria-label="Filter projects by category">
-              <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-                All <span class="count mono">12</span>
-              </button>
-              <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">
-                AI &amp; Agents <span class="count mono">7</span>
-              </button>
-              <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">
-                Enterprise &amp; Hackathons <span class="count mono">5</span>
-              </button>
+            <div class="pill-tabs" role="group" aria-label="Filter projects" id="project-filters">
+              <button type="button" class="pill-tab is-active" data-project-filter="all" aria-pressed="true">All <span class="mono">12</span></button>
+              <button type="button" class="pill-tab" data-project-filter="ai" aria-pressed="false">AI &amp; Agents <span class="mono">7</span></button>
+              <button type="button" class="pill-tab" data-project-filter="enterprise" aria-pressed="false">Enterprise &amp; Hackathons <span class="mono">5</span></button>
             </div>
           </div>
 
-          <div class="projects-grid" id="projects-grid">
-            <!-- 1 -->
-            <article class="project-card reveal" data-category="ai" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG &middot; 2026</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">SDLC Agents Portal</h3>
-              <p class="project-desc">Built end-to-end Software Development Agents for developing new features and fixing customer issues across engineering workflows.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Claude Code</span>
-                <span class="tech-pill mono">Spring Boot</span>
-              </div>
-            </article>
-
-            <!-- 2 -->
-            <article class="project-card reveal" data-category="enterprise" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG Aspire &middot; Nov 2025</span>
-                <span class="project-tag mono">1st Place</span>
-              </div>
-              <h3 class="project-title">Rollback Crew</h3>
-              <p class="project-desc">Created a functioning prototype for Undo Termination—a top customer-requested capability within UKG Pro Suite—judged live at UKG Aspire Conference.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">.NET Framework</span>
-                <span class="tech-pill mono">SQL Server</span>
-              </div>
-            </article>
-
-            <!-- 3 -->
-            <article class="project-card reveal" data-category="ai" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Jun 2025</span>
-                <span class="project-tag mono">1st Place</span>
-              </div>
-              <h3 class="project-title">UKG Co-Pilot</h3>
-              <p class="project-desc">Voice-assisted AI agent built into the UKG Pro mobile app, enabling users to command their system and execute complex workflows via voice.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Google Vertex AI</span>
-                <span class="tech-pill mono">Redis</span>
-                <span class="tech-pill mono">Spring Framework</span>
-              </div>
-            </article>
-
-            <!-- 4 -->
-            <article class="project-card reveal" data-category="ai" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Mar 2025</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">Meeting Master</h3>
-              <p class="project-desc">AI agent that records and transcribes meetings, allowing users to query recordings afterward for clear, concise answers and action summaries.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Google Vertex AI</span>
-                <span class="tech-pill mono">HTML/CSS</span>
-                <span class="tech-pill mono">JavaScript</span>
-              </div>
-            </article>
-
-            <!-- 5 -->
-            <article class="project-card reveal" data-category="ai" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Mar 2025</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">Jira Buddy</h3>
-              <p class="project-desc">AI-powered Jira assistant integrated with UKG BryteHub and Jira to automate ticket creation and eliminate redundant manual triage tasks.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">UKG BryteHub Gen App</span>
-                <span class="tech-pill mono">Jira</span>
-              </div>
-            </article>
-
-            <!-- 6 -->
-            <article class="project-card reveal" data-category="enterprise" data-featured="true">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Oct 2024</span>
-                <span class="project-tag mono">1st Place</span>
-              </div>
-              <h3 class="project-title">UKG TourMaster</h3>
-              <p class="project-desc">Analytics-driven UI wizard powered by Pendo that delivers interactive demos and guided tour videos to educate end users on product features.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Pendo</span>
-                <span class="tech-pill mono">Spring Framework</span>
-              </div>
-            </article>
-
-            <!-- 7 (Initially collapsed under All) -->
-            <article class="project-card reveal" data-category="ai" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Apr 2024</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">Ukrew Time-Off</h3>
-              <p class="project-desc">Microsoft Teams chat app providing a streamlined conversational interface to request and approve time-off without switching between web portals.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Microsoft Copilot</span>
-                <span class="tech-pill mono">MS 365 Apps</span>
-                <span class="tech-pill mono">Spring Framework</span>
-              </div>
-            </article>
-
-            <!-- 8 -->
-            <article class="project-card reveal" data-category="ai" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Jan 2024</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">Genie — GENai Interactive Experience</h3>
-              <p class="project-desc">Interactive troubleshooting agent powered by Google Vertex AI to answer user queries faster, shorten resolution times, and reduce Time To Value (TTV).</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Google Vertex AI</span>
-                <span class="tech-pill mono">Spring Framework</span>
-              </div>
-            </article>
-
-            <!-- 9 -->
-            <article class="project-card reveal" data-category="enterprise" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">UKG Aspire &middot; Nov 2023</span>
-                <span class="project-tag mono">2nd Place</span>
-              </div>
-              <h3 class="project-title">Rehire Pioneers</h3>
-              <p class="project-desc">Functioning prototype for Termination History in UKG Pro Suite built live at the UKG Aspire Conference based on direct customer feedback.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">.NET Framework</span>
-                <span class="tech-pill mono">SQL Server</span>
-              </div>
-            </article>
-
-            <!-- 10 -->
-            <article class="project-card reveal" data-category="ai" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Apr 2023</span>
-                <span class="project-tag mono">AI &amp; Agents</span>
-              </div>
-              <h3 class="project-title">AI Assisted Code Review</h3>
-              <p class="project-desc">Automated Pull Request code review utility that analyzes diffs and delivers actionable feedback to elevate engineering code quality.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">OpenAI APIs</span>
-                <span class="tech-pill mono">Python</span>
-              </div>
-            </article>
-
-            <!-- 11 -->
-            <article class="project-card reveal" data-category="enterprise" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">UKG 48 Hours &middot; Jan 2023</span>
-                <span class="project-tag mono">3rd Place</span>
-              </div>
-              <h3 class="project-title">Re-Imagined Commute</h3>
-              <p class="project-desc">Web portal automating employee transport schedules to improve workplace engagement and provide operational commute analytics.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">Spring Boot</span>
-                <span class="tech-pill mono">Bootstrap</span>
-              </div>
-            </article>
-
-            <!-- 12 -->
-            <article class="project-card reveal" data-category="enterprise" data-featured="false">
-              <div class="project-top">
-                <span class="project-meta mono">AICTE National Finals &middot; 2018</span>
-                <span class="project-tag mono">Finalist</span>
-              </div>
-              <h3 class="project-title">Smart India Hackathon Portal</h3>
-              <p class="project-desc">Interactive web portal showcasing stories, historical records, and curated information on Indian Trade History for the national finals.</p>
-              <div class="tech-list">
-                <span class="tech-pill mono">HTML/CSS</span>
-                <span class="tech-pill mono">JavaScript</span>
-                <span class="tech-pill mono">SQL</span>
-                <span class="tech-pill mono">PHP</span>
-              </div>
-            </article>
-          </div>
+          <div class="tile-grid" id="projects-grid"></div>
 
           <div class="expand-wrap" id="projects-expand-wrap">
             <button type="button" class="btn btn-secondary" id="toggle-projects-btn" aria-expanded="false">
@@ -585,341 +385,98 @@
         </div>
       </section>
 
-      <!-- 5. TECHNICAL SKILLS -->
-      <section class="section" id="skills" aria-labelledby="skills-heading">
-        <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker mono">04 / Technical Stack</span>
-            <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Programming Languages</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Java</span>
-                <span class="tech-pill mono">C++</span>
-                <span class="tech-pill mono">C#</span>
-                <span class="tech-pill mono">HTML/CSS</span>
-                <span class="tech-pill mono">TypeScript</span>
-                <span class="tech-pill mono">JavaScript</span>
-                <span class="tech-pill mono">SQL</span>
-                <span class="tech-pill mono">Python</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Frameworks &amp; Libraries</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Spring Boot</span>
-                <span class="tech-pill mono">Spring MVC</span>
-                <span class="tech-pill mono">Hibernate/JPA</span>
-                <span class="tech-pill mono">Angular</span>
-                <span class="tech-pill mono">JUnit</span>
-                <span class="tech-pill mono">Mockito</span>
-                <span class="tech-pill mono">JSP</span>
-                <span class="tech-pill mono">AJAX</span>
-                <span class="tech-pill mono">jQuery</span>
-                <span class="tech-pill mono">Selenium</span>
-                <span class="tech-pill mono">Serenity</span>
-                <span class="tech-pill mono">Gherkin</span>
-                <span class="tech-pill mono">JDBC</span>
-                <span class="tech-pill mono">Bootstrap</span>
-                <span class="tech-pill mono">ASP.NET MVC</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Architecture &amp; APIs</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Microservices</span>
-                <span class="tech-pill mono">REST APIs</span>
-                <span class="tech-pill mono">Distributed Systems</span>
-                <span class="tech-pill mono">Multi-Tenant / SaaS</span>
-                <span class="tech-pill mono">System Design (HLD/LLD)</span>
-                <span class="tech-pill mono">Event-Driven Architecture</span>
-                <span class="tech-pill mono">Dell Boomi</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Cloud, DevOps &amp; Infrastructure</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Google Cloud Platform</span>
-                <span class="tech-pill mono">Kubernetes</span>
-                <span class="tech-pill mono">Docker</span>
-                <span class="tech-pill mono">GCP Pub/Sub</span>
-                <span class="tech-pill mono">RabbitMQ</span>
-                <span class="tech-pill mono">GitHub Actions</span>
-                <span class="tech-pill mono">Jenkins</span>
-                <span class="tech-pill mono">LaunchDarkly</span>
-                <span class="tech-pill mono">NGINX</span>
-                <span class="tech-pill mono">Liquibase</span>
-                <span class="tech-pill mono">JFrog Artifactory</span>
-                <span class="tech-pill mono">Apache Tomcat</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">AI &amp; Agentic Engineering</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Claude Code</span>
-                <span class="tech-pill mono">OpenAI Codex / API</span>
-                <span class="tech-pill mono">GitHub Copilot</span>
-                <span class="tech-pill mono">Google Vertex AI</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Security, IAM &amp; Code Quality</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Wiz</span>
-                <span class="tech-pill mono">Auth0</span>
-                <span class="tech-pill mono">MFA</span>
-                <span class="tech-pill mono">CSP / AppSec</span>
-                <span class="tech-pill mono">SonarQube</span>
-                <span class="tech-pill mono">Checkmarx</span>
-                <span class="tech-pill mono">Black Duck</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Databases &amp; Caching</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">PostgreSQL</span>
-                <span class="tech-pill mono">Redis</span>
-                <span class="tech-pill mono">MS SQL Server</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Observability &amp; Incident Mgmt</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Grafana</span>
-                <span class="tech-pill mono">Splunk</span>
-                <span class="tech-pill mono">PagerDuty</span>
-                <span class="tech-pill mono">Pendo</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Build, VCS &amp; Developer Tools</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Maven</span>
-                <span class="tech-pill mono">Gradle</span>
-                <span class="tech-pill mono">GitHub</span>
-                <span class="tech-pill mono">Bitbucket</span>
-                <span class="tech-pill mono">Postman</span>
-                <span class="tech-pill mono">Jira</span>
-                <span class="tech-pill mono">BrowserStack</span>
-                <span class="tech-pill mono">IntelliJ IDEA</span>
-                <span class="tech-pill mono">Eclipse IDE</span>
-                <span class="tech-pill mono">Android Studio</span>
-                <span class="tech-pill mono">Install4j</span>
-                <span class="tech-pill mono">Power BI</span>
-              </div>
-            </article>
-
-            <article class="skill-group reveal">
-              <h3 class="skill-group-title">Methodologies &amp; Processes</h3>
-              <div class="tech-list">
-                <span class="tech-pill mono">Agile</span>
-                <span class="tech-pill mono">Scrum</span>
-                <span class="tech-pill mono">Agentic SDLC</span>
-                <span class="tech-pill mono">TDD</span>
-                <span class="tech-pill mono">BDD</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. AWARDS & RECOGNITIONS -->
+      <!-- ======================================================
+           05. AWARDS — INTERACTIVE TROPHY SHELF
+           ====================================================== -->
       <section class="section" id="awards" aria-labelledby="awards-heading">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker mono">05 / Honors</span>
-            <h2 id="awards-heading" class="section-title">Awards &amp; Recognitions</h2>
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="section-kicker mono">05 / Trophy Shelf</span>
+              <h2 id="awards-heading" class="section-title">Awards &amp; Recognitions</h2>
+            </div>
+
+            <div class="pill-tabs" role="group" aria-label="Filter awards by tier" id="award-filters">
+              <button type="button" class="pill-tab is-active" data-award-filter="all" aria-pressed="true">All <span class="mono">13</span></button>
+              <button type="button" class="pill-tab" data-award-filter="gold" aria-pressed="false">Gold / 1st</button>
+              <button type="button" class="pill-tab" data-award-filter="silver" aria-pressed="false">Silver / 2nd</button>
+              <button type="button" class="pill-tab" data-award-filter="bronze" aria-pressed="false">Bronze / 3rd</button>
+            </div>
           </div>
 
-          <div class="awards-list" id="awards-list">
-            <!-- Top 5 Featured -->
-            <article class="award-item reveal" data-featured="true">
-              <div class="award-head">
-                <h3 class="award-title">APAC Brand Champion 2026</h3>
-                <span class="award-org mono">UKG &middot; Global Ambassador</span>
-              </div>
-              <p class="award-desc">Selected as a UKG Brand Champion to connect, create, and collaborate globally—championing brand integrity, company pride, and culture.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="true">
-              <div class="award-head">
-                <h3 class="award-title">1st Place — Aspire Live Hackathon (Las Vegas)</h3>
-                <span class="award-org mono">UKG &middot; Nov 2025</span>
-              </div>
-              <p class="award-desc">Secured 1st place for <em>Rollback Crew</em> at UKG Aspire Conference 2025, judged live by UKG customers and UKG Technical Teams.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="true">
-              <div class="award-head">
-                <h3 class="award-title">1st Place — 48 Hours Hackathon (UKG Co-Pilot)</h3>
-                <span class="award-org mono">UKG &middot; Jun 2025</span>
-              </div>
-              <p class="award-desc">Secured 1st place in the team event for building UKG Co-Pilot, a voice-assisted AI Agent inside the UKG Pro App.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="true">
-              <div class="award-head">
-                <h3 class="award-title">CelebrateU! SILVER Award</h3>
-                <span class="award-org mono">UKG &middot; Production Reliability</span>
-              </div>
-              <p class="award-desc">Awarded for handling multiple late-night, highly escalated customer issues and delivering rapid RCAs and immediate customer relief.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="true">
-              <div class="award-head">
-                <h3 class="award-title">Smart India Hackathon — Software Edition Finals</h3>
-                <span class="award-org mono">AICTE National Event &middot; 2018</span>
-              </div>
-              <p class="award-desc">Finalist in the annual national-level software engineering competition organized by AICTE.</p>
-            </article>
-
-            <!-- Remaining 8 Expandable -->
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">CelebrateU! BRONZE Award — Customer Payroll RCA</h3>
-                <span class="award-org mono">UKG</span>
-              </div>
-              <p class="award-desc">Recognized for identifying and fixing the root cause of a highly escalated, time-sensitive issue impacting customer payroll with minimal disruption.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">CelebrateU! BRONZE Award — CI/CD Migration</h3>
-                <span class="award-org mono">UKG</span>
-              </div>
-              <p class="award-desc">Awarded for migrating WFM deployment pipelines to GitHub Actions-based workflows, ensuring deployment stability and robustness.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">1st Place — 48 Hours Explore Challenge</h3>
-                <span class="award-org mono">UKG &middot; Oct 2024</span>
-              </div>
-              <p class="award-desc">Secured 1st place in the individual competition using Pendo analytics at UKG 48 Hours.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">CelebrateU! BRONZE Award — GCP SaaS Delivery</h3>
-                <span class="award-org mono">UKG</span>
-              </div>
-              <p class="award-desc">Awarded for single-handedly delivering a feature on a new codebase on schedule to accelerate customer migration to the GCP SaaS model.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">2nd Place — AI Creative Writing Competition</h3>
-                <span class="award-org mono">UKG 48 Hours &middot; Apr 2024</span>
-              </div>
-              <p class="award-desc">Secured 2nd place in the individual competition leveraging Microsoft Copilot.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">2nd Place — Aspire Live Hackathon (Las Vegas)</h3>
-                <span class="award-org mono">UKG &middot; Nov 2023</span>
-              </div>
-              <p class="award-desc">Secured 2nd place for <em>Rehire Pioneers</em> at UKG Aspire Conference 2023, judged live by UKG customers and technical leadership.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">3rd Place — AI Art Competition</h3>
-                <span class="award-org mono">UKG 48 Hours &middot; Apr 2023</span>
-              </div>
-              <p class="award-desc">Secured 3rd place in the individual AI Art competition judged by the Google AI Innovation Team.</p>
-            </article>
-
-            <article class="award-item reveal" data-featured="false">
-              <div class="award-head">
-                <h3 class="award-title">3rd Place — Reimagined Workspaces</h3>
-                <span class="award-org mono">UKG 48 Hours &middot; Jan 2023</span>
-              </div>
-              <p class="award-desc">Secured 3rd place in the team hackathon for developing a project on Reimagined Workspaces.</p>
-            </article>
-          </div>
-
-          <div class="expand-wrap">
-            <button type="button" class="btn btn-secondary" id="toggle-awards-btn" aria-expanded="false">
-              Show All 13 Awards
-            </button>
-          </div>
+          <div class="trophy-grid" id="awards-grid"></div>
         </div>
       </section>
 
-      <!-- 7. EDUCATION & VOLUNTEERING -->
-      <section class="section" id="education" aria-labelledby="edu-heading">
+      <!-- ======================================================
+           06. BACKGROUND (EDUCATION & VOLUNTEERING)
+           ====================================================== -->
+      <section class="section" id="background" aria-labelledby="bg-heading">
         <div class="container">
           <div class="section-header reveal">
             <span class="section-kicker mono">06 / Background</span>
-            <h2 id="edu-heading" class="section-title">Education &amp; Volunteering</h2>
+            <h2 id="bg-heading" class="section-title">Education &amp; Community</h2>
           </div>
 
           <div class="two-col-grid">
-            <article class="info-card reveal">
-              <span class="info-label mono">Education</span>
-              <h3 class="info-title">B.Tech in Computer Science &amp; Engineering</h3>
-              <p class="info-org">JSS Academy Of Technical Education, Noida</p>
-              <div class="info-meta mono">
-                <span>2016 &ndash; 2020</span>
-                <span class="sep">&middot;</span>
-                <span>8.96 CGPA</span>
+            <article class="bg-tile reveal">
+              <div class="bg-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="bento-kicker mono">Education</span>
+                <h3 class="bg-title">B.Tech in Computer Science &amp; Engineering</h3>
+                <p class="bg-sub">JSS Academy Of Technical Education, Noida</p>
+                <span class="bg-meta mono">2016 &ndash; 2020 &middot; 8.96 CGPA</span>
               </div>
             </article>
 
-            <article class="info-card reveal">
-              <span class="info-label mono">Volunteering &amp; Culture</span>
-              <h3 class="info-title">Welfare Event &amp; Fund Manager</h3>
-              <p class="info-org">Ultimate Kronos Group (UKG)</p>
-              <p class="info-desc">Responsible for managing Welfare Events and Product Team funds—organizing team celebrations, engagement events, and gift distribution.</p>
+            <article class="bg-tile reveal">
+              <div class="bg-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="bento-kicker mono">Volunteering &middot; UKG</span>
+                <h3 class="bg-title">Welfare Event &amp; Fund Manager</h3>
+                <p class="bg-sub">Managing Product Team welfare funds, team celebrations, and community events.</p>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 8. CONTACT FOOTER -->
+      <!-- ======================================================
+           07. CONTACT FOOTER
+           ====================================================== -->
       <footer class="site-footer" id="contact">
         <div class="container">
           <div class="footer-card reveal">
-            <div class="footer-copy">
+            <div>
               <span class="section-kicker mono">07 / Connect</span>
               <h2 class="footer-title">Let&rsquo;s build resilient systems together.</h2>
-              <p class="footer-desc">
-                Open to conversations around distributed systems, GCP cloud architecture, and agentic AI engineering.
-              </p>
+              <p class="footer-desc">Distributed Java/GCP systems, enterprise security, and agentic AI workflows.</p>
             </div>
             <div class="footer-actions">
-              <a href="mailto:jaiswalharshit98@gmail.com" class="btn btn-primary">
-                jaiswalharshit98@gmail.com
-              </a>
-              <a
-                href="assets/Harshit_Jaiswal_Resume.pdf"
-                download="Harshit_Jaiswal_Resume.pdf"
-                class="btn btn-secondary"
-              >
-                Download Resume PDF
-              </a>
+              <a href="mailto:jaiswalharshit98@gmail.com" class="btn btn-primary">jaiswalharshit98@gmail.com</a>
+              <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-secondary">Download Resume PDF</a>
             </div>
           </div>
 
           <div class="footer-bottom">
-            <p class="copyright mono">&copy; <span id="current-year">2026</span> Harshit Jaiswal. Built with pure HTML, CSS &amp; Vanilla JS.</p>
+            <p class="copyright mono">&copy; <span id="current-year">2026</span> Harshit Jaiswal. Pure HTML, CSS &amp; Vanilla JS.</p>
             <div class="footer-links mono">
               <a href="https://www.linkedin.com/in/harshit-jaiswal-089370159" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="https://github.com/JaiswalHarshit" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="https://www.hackerrank.com/jaiswalharshit98" target="_blank" rel="noopener noreferrer">HackerRank</a>
-              <a href="#top">Back to top &uarr;</a>
+              <button type="button" class="link-btn js-scroll-top" id="back-to-top">Back to top &uarr;</button>
             </div>
           </div>
         </div>
@@ -934,13 +491,7 @@
         <div class="container">
           <div class="personal-card">
             <div class="personal-avatar-wrap">
-              <img
-                src="assets/profile.png"
-                alt="Harshit Jaiswal"
-                class="personal-avatar"
-                width="88"
-                height="88"
-              />
+              <img src="assets/profile.png" alt="Harshit Jaiswal" class="personal-avatar" width="88" height="88" />
             </div>
             <span class="personal-badge mono">Personal Space &middot; In Progress</span>
             <h1 id="personal-heading" class="personal-title">Coming Soon</h1>
@@ -961,6 +512,32 @@
       </section>
     </div>
   </main>
+
+  <!-- Floating Back-to-Top Button (appears after scrolling down) -->
+  <button type="button" class="fab-top js-scroll-top" id="fab-top" aria-label="Back to top" title="Back to top" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Native HTML5 Detail Modal for Projects, Awards & Certifications -->
+  <dialog id="detail-modal" class="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <span id="modal-kicker" class="bento-pill mono"></span>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-meta" class="modal-meta mono"></p>
+      <p id="modal-body" class="modal-body"></p>
+      <div id="modal-tags" class="tech-list"></div>
+    </div>
+  </dialog>
 
   <script src="js/app.js" defer></script>
 </body>
