@@ -769,7 +769,7 @@
 
   function initSubnavSpy() {
     const links = Array.from(document.querySelectorAll('.subnav-link'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
+    if (!links.length) return;
 
     const sectionMap = new Map();
     links.forEach((link) => {
@@ -778,19 +778,49 @@
       if (section) sectionMap.set(section, link);
     });
 
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            links.forEach((l) => l.classList.remove('is-current'));
-            const active = sectionMap.get(entry.target);
-            if (active) active.classList.add('is-current');
+    const setCurrentLink = (targetLink) => {
+      links.forEach((l) => l.classList.toggle('is-current', l === targetLink));
+    };
+
+    const isAtPageBottom = () =>
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+    const contactLink = links.find((l) => l.getAttribute('href') === '#contact') || links[links.length - 1];
+
+    // Highlight immediately on subnav click
+    links.forEach((link) => {
+      link.addEventListener('click', () => setCurrentLink(link));
+    });
+
+    if ('IntersectionObserver' in window) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          if (isAtPageBottom()) {
+            setCurrentLink(contactLink);
+            return;
           }
-        });
-      },
-      { rootMargin: '-22% 0px -68% 0px', threshold: 0 }
-    );
-    sectionMap.forEach((_, sec) => spy.observe(sec));
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const active = sectionMap.get(entry.target);
+              if (active) setCurrentLink(active);
+            }
+          });
+        },
+        { rootMargin: '-22% 0px -68% 0px', threshold: 0 }
+      );
+      sectionMap.forEach((_, sec) => spy.observe(sec));
+    }
+
+    // Ensure Contact highlights when scrolled to the bottom of the page
+    const onScrollBottomCheck = () => {
+      if (isAtPageBottom()) {
+        setCurrentLink(contactLink);
+      } else if (window.scrollY < 120) {
+        links.forEach((l) => l.classList.remove('is-current'));
+      }
+    };
+    window.addEventListener('scroll', onScrollBottomCheck, { passive: true });
+    onScrollBottomCheck();
   }
 
   function initMisc() {
