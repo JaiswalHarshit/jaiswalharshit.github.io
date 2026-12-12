@@ -67,11 +67,11 @@
   const SKILLS_DATA = {
     backend: {
       core: [
-        { name: 'Java', sub: '6.5+ yrs · Core Enterprise', pct: 96, icon: 'java' },
-        { name: 'Spring Boot / MVC', sub: 'Microservices & REST APIs', pct: 95, icon: 'spring' },
-        { name: 'Distributed Systems', sub: 'Multi-Tenant SaaS · HLD/LLD', pct: 92, icon: 'microservices' },
-        { name: 'PostgreSQL & SQL', sub: 'Relational Data & Tuning', pct: 90, icon: 'postgres' },
-        { name: 'Redis Caching', sub: 'High-Throughput State', pct: 86, icon: 'redis' }
+        { name: 'Java', sub: '6.5+ yrs · Core Enterprise', icon: 'java' },
+        { name: 'Spring Boot / MVC', sub: 'Microservices & REST APIs', icon: 'spring' },
+        { name: 'Distributed Systems', sub: 'Multi-Tenant SaaS · HLD/LLD', icon: 'microservices' },
+        { name: 'PostgreSQL & SQL', sub: 'Relational Data & Tuning', icon: 'postgres' },
+        { name: 'Redis Caching', sub: 'High-Throughput State', icon: 'redis' }
       ],
       secondary: [
         { name: 'Hibernate / JPA', icon: 'spring' },
@@ -85,11 +85,11 @@
     },
     cloud: {
       core: [
-        { name: 'Google Cloud Platform', sub: '3x Certified · SaaS Migrations', pct: 94, icon: 'gcp' },
-        { name: 'Kubernetes', sub: 'Multi-Service Orchestration', pct: 90, icon: 'k8s' },
-        { name: 'Docker', sub: 'Containerized Workloads', pct: 90, icon: 'docker' },
-        { name: 'GitHub Actions', sub: 'CI/CD Pipeline Migration', pct: 88, icon: 'actions' },
-        { name: 'NGINX', sub: 'Load Balancing & Routing', pct: 85, icon: 'nginx' }
+        { name: 'Google Cloud Platform', sub: '3x Certified · SaaS Migrations', icon: 'gcp' },
+        { name: 'Kubernetes', sub: 'Multi-Service Orchestration', icon: 'k8s' },
+        { name: 'Docker', sub: 'Containerized Workloads', icon: 'docker' },
+        { name: 'GitHub Actions', sub: 'CI/CD Pipeline Migration', icon: 'actions' },
+        { name: 'NGINX', sub: 'Load Balancing & Routing', icon: 'nginx' }
       ],
       secondary: [
         { name: 'GCP Pub/Sub', icon: 'gcp' },
@@ -103,11 +103,11 @@
     },
     ai: {
       core: [
-        { name: 'Claude Code', sub: 'Autonomous SDLC Agents (4 teams)', pct: 95, icon: 'claude' },
-        { name: 'Google Vertex AI', sub: 'Voice & Enterprise Gen Apps', pct: 92, icon: 'vertex' },
-        { name: 'OpenAI Codex / API', sub: 'Automated PR Code Reviews', pct: 88, icon: 'openai' },
-        { name: 'GitHub Copilot', sub: 'AI Tiger Team Best Practices', pct: 90, icon: 'code' },
-        { name: 'Python', sub: 'AI Tooling & Automation', pct: 84, icon: 'python' }
+        { name: 'Claude Code', sub: 'Autonomous SDLC Agents (4 teams)', icon: 'claude' },
+        { name: 'Google Vertex AI', sub: 'Voice & Enterprise Gen Apps', icon: 'vertex' },
+        { name: 'OpenAI Codex / API', sub: 'Automated PR Code Reviews', icon: 'openai' },
+        { name: 'GitHub Copilot', sub: 'AI Tiger Team Best Practices', icon: 'code' },
+        { name: 'Python', sub: 'AI Tooling & Automation', icon: 'python' }
       ],
       secondary: [
         { name: 'Agentic SDLC', icon: 'claude' },
@@ -118,11 +118,11 @@
     },
     security: {
       core: [
-        { name: 'Wiz & AppSec / CSP', sub: 'Top 10 UKG Security FY26', pct: 92, icon: 'shield' },
-        { name: 'Auth0 & MFA', sub: 'Global Security Standards', pct: 90, icon: 'lock' },
-        { name: 'SonarQube & Checkmarx', sub: 'Zero New Sonar Issues', pct: 92, icon: 'check' },
-        { name: 'Grafana & Splunk', sub: 'Observability & Analytics', pct: 88, icon: 'grafana' },
-        { name: 'PagerDuty SRE', sub: '24/7 On-Call & Rapid RCAs', pct: 94, icon: 'pager' }
+        { name: 'Wiz & AppSec / CSP', sub: 'Top 10 UKG Security FY26', icon: 'shield' },
+        { name: 'Auth0 & MFA', sub: 'Global Security Standards', icon: 'lock' },
+        { name: 'SonarQube & Checkmarx', sub: 'Zero New Sonar Issues', icon: 'check' },
+        { name: 'Grafana & Splunk', sub: 'Observability & Analytics', icon: 'grafana' },
+        { name: 'PagerDuty SRE', sub: '24/7 On-Call & Rapid RCAs', icon: 'pager' }
       ],
       secondary: [
         { name: 'Black Duck (70% ↓)', icon: 'shield' },
@@ -133,10 +133,10 @@
     },
     frontend: {
       core: [
-        { name: 'Angular', sub: 'Enterprise Web UI', pct: 86, icon: 'angular' },
-        { name: 'TypeScript', sub: 'Strongly Typed Frontends', pct: 88, icon: 'ts' },
-        { name: 'JavaScript / HTML / CSS', sub: 'Zero-Build Responsive SPAs', pct: 90, icon: 'code' },
-        { name: 'JUnit / Mockito / Selenium', sub: 'TDD, BDD & +50% Coverage', pct: 92, icon: 'check' }
+        { name: 'Angular', sub: 'Enterprise Web UI', icon: 'angular' },
+        { name: 'TypeScript', sub: 'Strongly Typed Frontends', icon: 'ts' },
+        { name: 'JavaScript / HTML / CSS', sub: 'Zero-Build Responsive SPAs', icon: 'code' },
+        { name: 'JUnit / Mockito / Selenium', sub: 'TDD, BDD & +50% Coverage', icon: 'check' }
       ],
       secondary: [
         { name: 'Serenity & Gherkin', icon: 'check' },
@@ -475,10 +475,6 @@
             <div class="skill-card-name">${s.name}</div>
             <div class="skill-card-sub">${s.sub}</div>
           </div>
-          <span class="skill-pct mono">${s.pct}%</span>
-        </div>
-        <div class="bar-track" aria-hidden="true">
-          <div class="bar-fill is-accent" style="--target: ${s.pct}%"></div>
         </div>
       </article>`
       )
