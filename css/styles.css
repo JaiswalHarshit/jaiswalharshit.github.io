@@ -822,12 +822,6 @@ button {
   color: var(--text-muted);
 }
 
-.skill-pct {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .skill-secondary-wrap {
   padding: 0.95rem 1.05rem;
   border-radius: var(--radius-md);
