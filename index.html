@@ -103,28 +103,49 @@
          ====================================================== -->
     <div id="view-career" class="spa-view is-active" role="tabpanel" aria-labelledby="tab-career">
 
-      <!-- HERO + VISUAL BENTO DASHBOARD -->
+      <!-- HERO + 3x GCP CREDENTIAL SPOTLIGHT + VISUAL BENTO DASHBOARD -->
       <section class="hero section" aria-labelledby="hero-heading">
-        <div class="container">
-          <div class="hero-top reveal">
+        <!-- Blueprint Dot Grid & Ambient Aurora Backdrop (Pure CSS) -->
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-aurora hero-aurora-1"></div>
+          <div class="hero-aurora hero-aurora-2"></div>
+        </div>
+
+        <div class="container hero-container">
+          <div class="hero-top">
             <div class="hero-copy">
-              <div class="hero-eyebrow mono">
+              <div class="hero-eyebrow mono hero-stagger" style="--d: 0ms">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span>Noida / Delhi NCR, India</span>
                 <span class="sep" aria-hidden="true">/</span>
-                <span>6.5+ Yrs @ UKG</span>
+                <span><strong data-count-to="6.5" data-count-decimals="1" data-count-suffix="+">6.5+</strong> Yrs @ UKG</span>
+                <span class="sep" aria-hidden="true">/</span>
+                <span>AI Tiger Team &amp; Security Advisory</span>
               </div>
 
-              <h1 id="hero-heading" class="hero-title">
-                Harshit Jaiswal <span class="pronouns mono">(He/Him)</span>
+              <h1 id="hero-heading" class="hero-title hero-stagger" style="--d: 70ms">
+                <span class="hero-name-gradient">Harshit Jaiswal</span>
+                <span class="pronouns mono">(He/Him)</span>
               </h1>
-              <p class="hero-subtitle">Lead Software Engineer &middot; 3x Google Cloud Certified</p>
-              <p class="hero-pitch">
-                Architecting multi-tenant <strong>Java / Spring Boot &amp; GCP</strong> microservices, enterprise security, and autonomous <strong>AI / Agentic SDLC</strong> workflows at scale.
+
+              <p class="hero-subtitle hero-stagger" style="--d: 140ms">
+                Lead Software Engineer <span class="sep" aria-hidden="true">&middot;</span> 3x Google Cloud Certified
               </p>
 
-              <div class="hero-actions">
-                <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-primary">
+              <p class="hero-pitch hero-stagger" style="--d: 210ms">
+                Architecting multi-tenant <strong>Java / Spring Boot &amp; GCP</strong> microservices, enterprise security for <strong>100K+ daily users</strong>, and autonomous <strong>AI / Agentic SDLC</strong> workflows with <strong>Zero Regressions</strong>.
+              </p>
+
+              <!-- Clickable Domain Quick-Jump Pills -->
+              <div class="hero-domain-pills hero-stagger" style="--d: 260ms" aria-label="Jump to core domains">
+                <a href="#skills" class="domain-pill mono js-domain-jump" data-jump-skill="backend">Java / Spring Boot</a>
+                <a href="#gcp-certs" class="domain-pill is-cloud mono">3x GCP Certified</a>
+                <a href="#skills" class="domain-pill is-purple mono js-domain-jump" data-jump-skill="ai">Agentic SDLC</a>
+                <a href="#impact" class="domain-pill is-emerald mono">AppSec &amp; 24/7 SRE</a>
+              </div>
+
+              <div class="hero-actions hero-stagger" style="--d: 320ms">
+                <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-primary btn-glow">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -161,18 +182,116 @@
               </div>
             </div>
 
-            <div class="hero-avatar-col">
-              <div class="avatar-frame" id="avatar-frame">
-                <img src="assets/profile.png" alt="Harshit Jaiswal profile illustration" class="avatar-img" width="210" height="210" loading="eager" decoding="async" />
-                <span class="avatar-fallback" aria-hidden="true">HJ</span>
+            <!-- Centerpiece Avatar with Animated Gradient Ring & Floating Stat Chips -->
+            <div class="hero-avatar-col hero-stagger" style="--d: 180ms">
+              <div class="avatar-orbit">
+                <div class="avatar-ring" aria-hidden="true"></div>
+                <div class="avatar-frame" id="avatar-frame">
+                  <img src="assets/profile.png" alt="Harshit Jaiswal profile illustration" class="avatar-img" width="220" height="220" loading="eager" decoding="async" />
+                  <span class="avatar-fallback" aria-hidden="true">HJ</span>
+                </div>
+                <div class="orbit-chip orbit-chip-top mono" aria-hidden="true">
+                  <span class="orbit-dot is-gold"></span>
+                  <span>Rank #1 Innovator</span>
+                </div>
+                <div class="orbit-chip orbit-chip-bottom mono" aria-hidden="true">
+                  <span class="orbit-dot is-emerald"></span>
+                  <span>Zero Regressions</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- BENTO METRICS DASHBOARD (Pure SVG + CSS Graphs) -->
-          <div class="bento-grid" aria-label="Visual career metrics">
-            <!-- Bento 1: SDLC Gauge Ring -->
-            <article class="bento-card reveal">
+          <!-- DEDICATED 3x GOOGLE CLOUD CERTIFICATION SPOTLIGHT -->
+          <div class="gcp-spotlight hero-stagger" id="gcp-certs" style="--d: 390ms" aria-labelledby="gcp-spotlight-heading">
+            <div class="gcp-spotlight-head">
+              <div class="gcp-spotlight-title-wrap">
+                <span class="gcp-cloud-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="bento-kicker mono">Verified Cloud Credentials</span>
+                  <h2 id="gcp-spotlight-heading" class="gcp-spotlight-title">3x Google Cloud Certified</h2>
+                </div>
+              </div>
+              <span class="bento-pill mono">Click any badge to inspect</span>
+            </div>
+
+            <div class="gcp-cert-grid">
+              <!-- Cert 1: Professional Cloud Architect -->
+              <button type="button" class="gcp-cert-card is-blue js-spotlight-card" data-cert="pca">
+                <span class="cert-sheen" aria-hidden="true"></span>
+                <div class="gcp-cert-top">
+                  <span class="gcp-emblem is-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                  </span>
+                  <span class="gcp-tier-pill is-blue mono">Professional Tier</span>
+                </div>
+                <div class="gcp-cert-body">
+                  <h3 class="gcp-cert-name">Professional Cloud Architect</h3>
+                  <p class="gcp-cert-sub">Designing robust, secure, multi-tenant &amp; scalable GCP cloud solutions.</p>
+                </div>
+                <div class="gcp-cert-foot mono">
+                  <span>Google Cloud</span>
+                  <span class="gcp-inspect">Inspect &rarr;</span>
+                </div>
+              </button>
+
+              <!-- Cert 2: Generative AI Leader -->
+              <button type="button" class="gcp-cert-card is-purple js-spotlight-card" data-cert="genai">
+                <span class="cert-sheen" aria-hidden="true"></span>
+                <div class="gcp-cert-top">
+                  <span class="gcp-emblem is-purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+                    </svg>
+                  </span>
+                  <span class="gcp-tier-pill is-purple mono">GenAI Strategy</span>
+                </div>
+                <div class="gcp-cert-body">
+                  <h3 class="gcp-cert-name">Generative AI Leader</h3>
+                  <p class="gcp-cert-sub">Driving practical GenAI adoption, Vertex AI apps &amp; agentic workflows.</p>
+                </div>
+                <div class="gcp-cert-foot mono">
+                  <span>Google Cloud</span>
+                  <span class="gcp-inspect">Inspect &rarr;</span>
+                </div>
+              </button>
+
+              <!-- Cert 3: Associate Cloud Engineer -->
+              <button type="button" class="gcp-cert-card is-emerald js-spotlight-card" data-cert="ace">
+                <span class="cert-sheen" aria-hidden="true"></span>
+                <div class="gcp-cert-top">
+                  <span class="gcp-emblem is-emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                      <line x1="8" y1="21" x2="16" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                  </span>
+                  <span class="gcp-tier-pill is-emerald mono">Cloud Infra</span>
+                </div>
+                <div class="gcp-cert-body">
+                  <h3 class="gcp-cert-name">Associate Cloud Engineer</h3>
+                  <p class="gcp-cert-sub">Deploying, securing &amp; monitoring cost-effective Kubernetes &amp; cloud ops.</p>
+                </div>
+                <div class="gcp-cert-foot mono">
+                  <span>Google Cloud</span>
+                  <span class="gcp-inspect">Inspect &rarr;</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- UPGRADED 4-CARD INTERACTIVE BENTO METRICS ROW -->
+          <div class="bento-grid hero-stagger" style="--d: 480ms" aria-label="Key engineering highlights">
+            <!-- Bento 1: Agentic SDLC Gauge Ring -->
+            <article class="bento-card js-spotlight-card reveal">
               <div class="bento-head">
                 <span class="bento-kicker mono">Agentic SDLC</span>
                 <span class="bento-pill mono">4 Teams</span>
@@ -183,20 +302,27 @@
                   <circle class="gauge-fill" cx="44" cy="44" r="36" data-percent="80"></circle>
                 </svg>
                 <div class="gauge-copy">
-                  <div class="bento-big mono">80%</div>
+                  <div class="bento-big mono" data-count-to="80" data-count-suffix="%">80%</div>
                   <div class="bento-label">Authoring Time Saved</div>
                   <div class="bento-sub">Claude Code HLD/LLD &amp; JUnit agents</div>
                 </div>
               </div>
+              <div class="rb-mini-pills">
+                <span class="bento-pill mono">AI Tiger Team</span>
+                <span class="bento-pill mono">Claude Code</span>
+              </div>
             </article>
 
-            <!-- Bento 2: API Throughput Multiplier -->
-            <article class="bento-card reveal">
+            <!-- Bento 2: Enterprise Scale & Throughput -->
+            <article class="bento-card js-spotlight-card reveal">
               <div class="bento-head">
                 <span class="bento-kicker mono">Scale &amp; Speed</span>
-                <span class="bento-pill mono">+150%</span>
+                <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>Zero Regressions</span>
               </div>
-              <div class="bento-big mono">2.5x <span class="bento-unit">API Throughput</span></div>
+              <div class="bento-big mono">
+                <span data-count-to="2.5" data-count-decimals="1" data-count-suffix="x">2.5x</span>
+                <span class="bento-unit">API Throughput (+150%)</span>
+              </div>
               <div class="compare-bars" aria-hidden="true">
                 <div class="compare-row">
                   <span class="mono">Before</span>
@@ -209,67 +335,60 @@
                   <span class="mono">2.5x</span>
                 </div>
               </div>
-              <div class="bento-sub">Enterprise Scheduling &amp; HCM integration</div>
+              <div class="bento-sub"><strong data-count-to="100" data-count-suffix="K+">100K+</strong> daily users &middot; zero-downtime GCP SaaS</div>
             </article>
 
-            <!-- Bento 3: Security & Reliability Mini-Chart -->
-            <article class="bento-card reveal">
+            <!-- Bento 3: AppSec & 24/7 SRE -->
+            <article class="bento-card js-spotlight-card reveal">
               <div class="bento-head">
                 <span class="bento-kicker mono">AppSec &amp; SRE</span>
                 <span class="bento-pill mono">Top 10 FY26</span>
               </div>
               <div class="mini-bars">
                 <div class="mini-bar-item">
-                  <div class="mini-bar-top"><span>Critical Issues Fixed</span><strong class="mono">99%</strong></div>
+                  <div class="mini-bar-top"><span>Critical Issues Fixed</span><strong class="mono" data-count-to="99" data-count-suffix="%">99%</strong></div>
                   <div class="bar-track"><div class="bar-fill is-emerald" style="--target: 99%"></div></div>
                 </div>
                 <div class="mini-bar-item">
-                  <div class="mini-bar-top"><span>Ransomware RTO Cut</span><strong class="mono">80%</strong></div>
+                  <div class="mini-bar-top"><span>Ransomware RTO Cut</span><strong class="mono">-80%</strong></div>
                   <div class="bar-track"><div class="bar-fill is-accent" style="--target: 80%"></div></div>
                 </div>
                 <div class="mini-bar-item">
-                  <div class="mini-bar-top"><span>Black Duck Reduced</span><strong class="mono">70%</strong></div>
+                  <div class="mini-bar-top"><span>Black Duck Reduced</span><strong class="mono">-70%</strong></div>
                   <div class="bar-track"><div class="bar-fill is-amber" style="--target: 70%"></div></div>
                 </div>
               </div>
+              <div class="bento-sub">Security Advisory Committee &middot; 24/7 PagerDuty</div>
             </article>
 
-            <!-- Bento 4: Clickable 3x GCP Certifications -->
-            <article class="bento-card bento-certs reveal">
+            <!-- Bento 4: Innovation & Org Leadership (NEW) -->
+            <article class="bento-card js-spotlight-card reveal">
               <div class="bento-head">
-                <span class="bento-kicker mono">Google Cloud</span>
-                <span class="bento-pill mono">3x Certified</span>
+                <span class="bento-kicker mono">Innovation &amp; Leadership</span>
+                <span class="tier-tag is-gold mono">Rank #1 FY25</span>
               </div>
-              <div class="cert-chips">
-                <button type="button" class="cert-chip" data-cert="pca">
-                  <span class="cert-dot" aria-hidden="true"></span>
-                  <span class="cert-chip-text">
-                    <strong>Professional Cloud Architect</strong>
-                    <span class="mono">Click to inspect &rarr;</span>
-                  </span>
-                </button>
-                <button type="button" class="cert-chip" data-cert="genai">
-                  <span class="cert-dot is-purple" aria-hidden="true"></span>
-                  <span class="cert-chip-text">
-                    <strong>Generative AI Leader</strong>
-                    <span class="mono">Click to inspect &rarr;</span>
-                  </span>
-                </button>
-                <button type="button" class="cert-chip" data-cert="ace">
-                  <span class="cert-dot is-emerald" aria-hidden="true"></span>
-                  <span class="cert-chip-text">
-                    <strong>Associate Cloud Engineer</strong>
-                    <span class="mono">Click to inspect &rarr;</span>
-                  </span>
-                </button>
+              <div class="leader-highlights">
+                <div class="leader-row">
+                  <span class="leader-badge is-gold mono">1st</span>
+                  <span class="leader-text"><strong>Aspire Live Hackathon '25</strong> <span class="mono">Las Vegas</span></span>
+                </div>
+                <div class="leader-row">
+                  <span class="leader-badge is-blue mono">APAC</span>
+                  <span class="leader-text"><strong>Brand Champion 2026</strong> <span class="mono">+ Special Rec.</span></span>
+                </div>
+                <div class="leader-row">
+                  <span class="leader-badge is-emerald mono">10</span>
+                  <span class="leader-text"><strong>Scrum Master</strong> <span class="mono">Agile Team Velocity</span></span>
+                </div>
               </div>
+              <a href="#awards" class="bento-inline-link mono">Explore 13 awards &rarr;</a>
             </article>
           </div>
         </div>
       </section>
 
       <!-- ======================================================
-           01. SKILLS & TECHNOLOGIES (MOVED HIGHER UP + SVG ICONS)
+           01. SKILLS & TECHNOLOGIES — EXPANDABLE BENTO STACK
            ====================================================== -->
       <section class="section" id="skills" aria-labelledby="skills-heading">
         <div class="container">
@@ -279,30 +398,70 @@
               <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
             </div>
 
-            <div class="pill-tabs" role="tablist" aria-label="Skill categories" id="skill-tabs">
-              <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-skill-tab="backend">Backend &amp; Systems</button>
-              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="cloud">GCP &amp; DevOps</button>
-              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="ai">AI &amp; Agentic</button>
-              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="security">Security &amp; SRE</button>
-              <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="frontend">Frontend &amp; Tools</button>
+            <div class="exp-header-controls">
+              <div class="pill-tabs" role="tablist" aria-label="Skill categories" id="skill-tabs">
+                <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-skill-tab="backend">Backend &amp; Systems</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="cloud">GCP &amp; DevOps</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="ai">AI &amp; Agentic</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="security">Security &amp; SRE</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-skill-tab="frontend">Frontend, QA &amp; Tools</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-skills-expand" aria-expanded="false">
+                Expand All
+              </button>
             </div>
           </div>
 
-          <!-- Dynamic Skill Cards + Secondary Chips rendered by js/app.js with inline SVG icons -->
-          <div id="skills-stage" class="skills-stage reveal" role="tabpanel"></div>
+          <!-- Stack Overview Scoreboard Strip -->
+          <div class="awards-scoreboard skills-scoreboard reveal" aria-label="Engineering pillars overview">
+            <div class="scoreboard-top">
+              <div class="scoreboard-counts">
+                <button type="button" class="score-chip is-accent mono js-skill-jump" data-skill-jump="backend"><strong>6.5+ yrs</strong> Backend &amp; Systems</button>
+                <button type="button" class="score-chip is-emerald mono js-skill-jump" data-skill-jump="cloud"><strong>3x GCP</strong> Cloud &amp; DevOps</button>
+                <button type="button" class="score-chip is-purple mono js-skill-jump" data-skill-jump="ai"><strong>4 Teams</strong> AI &amp; Agentic</button>
+                <button type="button" class="score-chip is-amber mono js-skill-jump" data-skill-jump="security"><strong>Top 10</strong> Security &amp; SRE</button>
+                <button type="button" class="score-chip is-slate mono js-skill-jump" data-skill-jump="frontend"><strong>+50% Cov.</strong> Frontend, QA &amp; Tools</button>
+              </div>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <span class="stacked-seg is-accent" style="--seg: 24%"></span>
+              <span class="stacked-seg is-emerald" style="--seg: 22%"></span>
+              <span class="stacked-seg is-purple" style="--seg: 18%"></span>
+              <span class="stacked-seg is-amber" style="--seg: 18%"></span>
+              <span class="stacked-seg is-slate" style="--seg: 18%"></span>
+            </div>
+          </div>
+
+          <!-- Expandable Bento Grid for Active Skill Pillar -->
+          <div id="skills-stage" class="skills-stage reveal" role="tabpanel" aria-live="polite"></div>
         </div>
       </section>
 
       <!-- ======================================================
-           02. INTERACTIVE ENGINEERING IMPACT GRAPH (PURE SVG/CSS)
+           02. INTERACTIVE IMPACT HUB (FILTERABLE GRAPH + BENTO STRIP)
            ====================================================== -->
       <section class="section" id="impact" aria-labelledby="impact-heading">
         <div class="container">
-          <div class="section-header reveal">
-            <span class="section-kicker mono">02 / Measurable Outcomes</span>
-            <h2 id="impact-heading" class="section-title">Engineering Impact Chart</h2>
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="section-kicker mono">02 / Measurable Outcomes</span>
+              <h2 id="impact-heading" class="section-title">Engineering Impact Hub</h2>
+            </div>
+
+            <div class="exp-header-controls">
+              <div class="pill-tabs" role="group" aria-label="Filter impact metrics" id="impact-filters">
+                <button type="button" class="pill-tab is-active" data-impact-filter="all" aria-pressed="true">All <span class="mono">7</span></button>
+                <button type="button" class="pill-tab" data-impact-filter="scale" aria-pressed="false">Scale &amp; AI <span class="mono">2</span></button>
+                <button type="button" class="pill-tab" data-impact-filter="security" aria-pressed="false">Security &amp; SRE <span class="mono">4</span></button>
+                <button type="button" class="pill-tab" data-impact-filter="quality" aria-pressed="false">Quality &amp; QA <span class="mono">1</span></button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-impact-expand" aria-expanded="false">
+                Expand All
+              </button>
+            </div>
           </div>
 
+          <!-- Part A: Filterable Color-Coded Impact Chart + Spotlight -->
           <div class="impact-shell reveal">
             <div class="impact-chart" id="impact-chart" role="list" aria-label="Quantified engineering achievements">
               <!-- Populated & interactive via js/app.js -->
@@ -311,6 +470,9 @@
               <!-- Active metric details -->
             </aside>
           </div>
+
+          <!-- Part B: Expandable Zero-Defect & Scale Bento Strip -->
+          <div id="impact-bento" class="impact-bento-wrap reveal" aria-label="Zero-defect and scale highlights"></div>
         </div>
       </section>
 
@@ -391,12 +553,6 @@
           </div>
 
           <div id="projects-grid" class="reveal" aria-live="polite"></div>
-
-          <div class="expand-wrap" id="projects-expand-wrap">
-            <button type="button" class="btn btn-secondary" id="toggle-projects-btn" aria-expanded="false">
-              Show All 12 Projects
-            </button>
-          </div>
         </div>
       </section>
 
