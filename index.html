@@ -368,7 +368,7 @@
       </section>
 
       <!-- ======================================================
-           04. PROJECTS — COMPACT CLICKABLE TILES + MODAL
+           04. PROJECTS — EXPANDABLE BENTO SHOWCASE
            ====================================================== -->
       <section class="section" id="projects" aria-labelledby="projects-heading">
         <div class="container">
@@ -378,14 +378,19 @@
               <h2 id="projects-heading" class="section-title">Projects</h2>
             </div>
 
-            <div class="pill-tabs" role="group" aria-label="Filter projects" id="project-filters">
-              <button type="button" class="pill-tab is-active" data-project-filter="all" aria-pressed="true">All <span class="mono">12</span></button>
-              <button type="button" class="pill-tab" data-project-filter="ai" aria-pressed="false">AI &amp; Agents <span class="mono">7</span></button>
-              <button type="button" class="pill-tab" data-project-filter="enterprise" aria-pressed="false">Enterprise &amp; Hackathons <span class="mono">5</span></button>
+            <div class="exp-header-controls">
+              <div class="pill-tabs" role="group" aria-label="Filter projects" id="project-filters">
+                <button type="button" class="pill-tab is-active" data-project-filter="all" aria-pressed="true">All <span class="mono">12</span></button>
+                <button type="button" class="pill-tab" data-project-filter="ai" aria-pressed="false">AI &amp; Agents <span class="mono">7</span></button>
+                <button type="button" class="pill-tab" data-project-filter="enterprise" aria-pressed="false">Enterprise &amp; Hackathons <span class="mono">5</span></button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-projects-expand" aria-expanded="false">
+                Expand All
+              </button>
             </div>
           </div>
 
-          <div class="tile-grid" id="projects-grid"></div>
+          <div id="projects-grid" class="reveal" aria-live="polite"></div>
 
           <div class="expand-wrap" id="projects-expand-wrap">
             <button type="button" class="btn btn-secondary" id="toggle-projects-btn" aria-expanded="false">
@@ -396,7 +401,7 @@
       </section>
 
       <!-- ======================================================
-           05. AWARDS — INTERACTIVE TROPHY SHELF
+           05. AWARDS — VISUAL SCOREBOARD + EXPANDABLE BENTO CARDS
            ====================================================== -->
       <section class="section" id="awards" aria-labelledby="awards-heading">
         <div class="container">
@@ -406,15 +411,40 @@
               <h2 id="awards-heading" class="section-title">Awards &amp; Recognitions</h2>
             </div>
 
-            <div class="pill-tabs" role="group" aria-label="Filter awards by tier" id="award-filters">
-              <button type="button" class="pill-tab is-active" data-award-filter="all" aria-pressed="true">All <span class="mono">13</span></button>
-              <button type="button" class="pill-tab" data-award-filter="gold" aria-pressed="false">Gold / 1st</button>
-              <button type="button" class="pill-tab" data-award-filter="silver" aria-pressed="false">Silver / 2nd</button>
-              <button type="button" class="pill-tab" data-award-filter="bronze" aria-pressed="false">Bronze / 3rd</button>
+            <div class="exp-header-controls">
+              <div class="pill-tabs" role="group" aria-label="Filter awards by tier" id="award-filters">
+                <button type="button" class="pill-tab is-active" data-award-filter="all" aria-pressed="true">All <span class="mono">13</span></button>
+                <button type="button" class="pill-tab" data-award-filter="gold" aria-pressed="false">Gold / 1st <span class="mono">4</span></button>
+                <button type="button" class="pill-tab" data-award-filter="silver" aria-pressed="false">Silver / 2nd <span class="mono">3</span></button>
+                <button type="button" class="pill-tab" data-award-filter="bronze" aria-pressed="false">Bronze / 3rd <span class="mono">6</span></button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-awards-expand" aria-expanded="false">
+                Expand All
+              </button>
             </div>
           </div>
 
-          <div class="trophy-grid" id="awards-grid"></div>
+          <!-- Visual Recognition Scoreboard -->
+          <div class="awards-scoreboard reveal" aria-label="Awards summary breakdown">
+            <div class="scoreboard-top">
+              <div class="scoreboard-counts">
+                <span class="score-chip is-gold mono"><strong>4</strong> Gold / 1st &amp; Ambassador</span>
+                <span class="score-chip is-silver mono"><strong>3</strong> Silver / 2nd</span>
+                <span class="score-chip is-bronze mono"><strong>6</strong> Bronze / 3rd &amp; Finals</span>
+              </div>
+              <div class="scoreboard-highlights mono">
+                <span class="bento-pill">2x Aspire Live Podiums (Las Vegas)</span>
+                <span class="bento-pill">4x CelebrateU! Awards</span>
+              </div>
+            </div>
+            <div class="stacked-bar" aria-hidden="true">
+              <span class="stacked-seg is-gold" style="--seg: 30.8%"></span>
+              <span class="stacked-seg is-silver" style="--seg: 23.1%"></span>
+              <span class="stacked-seg is-bronze" style="--seg: 46.1%"></span>
+            </div>
+          </div>
+
+          <div id="awards-grid" class="reveal" aria-live="polite"></div>
         </div>
       </section>
 
