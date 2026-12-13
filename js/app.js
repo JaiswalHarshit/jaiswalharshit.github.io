@@ -201,53 +201,333 @@
   ];
 
   const ROLES_DATA = {
-    lead: {
-      tiles: [
-        { metric: '-80% Time', title: 'Autonomous SDLC Agents', desc: 'Built Claude Code agents for HLD/LLD, triage & JUnit—adopted across 4 teams.' },
-        { metric: '2.5x (+150%)', title: 'API Throughput Boost', desc: 'Scaled GCP Scheduling & HCM unification features with Zero Regressions.' },
-        { metric: 'Top 10 FY26', title: 'Security Advisory & SRE', desc: 'UKG Security Advisory Committee & 24/7 PagerDuty on-call RCA leadership.' },
-        { metric: 'Rank #1 FY25', title: 'Innovation & Hackathons', desc: '1st Place Aspire Hackathon 2025, AI Tiger Team & APAC Brand Champion.' },
-        { metric: '10-Member', title: 'Agile Scrum Master', desc: 'Drove sprint velocity, unified integration quality, and customer escalations.' }
-      ],
-      notes: [
-        'Led as a Unified Engineer in the Integration Team designing, developing, maintaining, and testing Scheduling products on GCP and managing unification with HCM products for large enterprise customers.',
-        'Built end-to-end SDLC autonomous agents and skills leveraging Claude Code, automating HLD/LLD designs, customer issue triage, automated test plans, and JUnit generation across 4 teams (-80% authoring time).',
-        'Served on the AI Tiger Team orchestrating cross-team GenAI adoption and tooling best practices.',
-        'Ranked Top 10 in FY26 UKG Security Tournament and serving on the UKG Security Advisory Committee.',
-        'Commanded 24/7 PagerDuty on-call shifts, spearheading RCAs and deploying rapid production hotfixes.',
-        'Served as Scrum Master for a 10-member Agile team, delivering high-quality code with Zero Regressions.',
-        'Boosted API throughput by 150% (2.5x), won 1st Place at Aspire 2025, Rank 1 (FY25) Innovation Leaderboard, and APAC Brand Champion.'
-      ]
-    },
-    senior: {
-      tiles: [
-        { metric: '99% Fixed', title: 'Critical Security Hardening', desc: 'Cut Black Duck security issues by 70% and drove new Sonar issues to Zero.' },
-        { metric: 'MFA + Auth0', title: 'Global Security Compliance', desc: 'Shipped enterprise authentication & REST APIs reducing customer Time to Value.' },
-        { metric: 'GCP SaaS', title: 'Enterprise Cloud Migrations', desc: 'Migrated customers to the GCP SaaS model across Scheduling & HCM.' },
-        { metric: '0 Backlog', title: 'Customer Escalations Cleared', desc: 'Reduced CE backlog to Zero in Q2/Q3 FY21 and Q3 FY24, boosting CSAT.' }
-      ],
-      notes: [
-        'Engineered and scaled core Scheduling and HCM integration services.',
-        'Developed MFA, Auth0 global security compliance, and cross-product REST APIs reducing customer Time to Value.',
-        'Managed Sonar Captain responsibilities, reducing new Sonar issues to Zero; ranked 38/127 in Suite Security Tournament 2023.',
-        'Migrated enterprise customers to the SaaS Model on Google Cloud Platform.',
-        'Fixed nearly 99% of critical security issues (-70% Black Duck issues) and reduced CE backlog to Zero.'
-      ]
-    },
-    se: {
-      tiles: [
-        { metric: '100K+ Users', title: 'Zero-Downtime AppSec (+25%)', desc: 'Patched 30+ Checkmarx/Black Duck vulnerabilities and configured CSP headers.' },
-        { metric: '-80% RTO', title: 'Ransomware Recovery Utilities', desc: 'Built automated recovery tooling cutting server recovery times by 80%.' },
-        { metric: '+50% Cov.', title: 'Selenium / Serenity Automation', desc: 'Saved 15+ QA hours per sprint with automated regression suites.' },
-        { metric: 'Multi-Tenant', title: 'GCP Core Migration & APIs', desc: 'Migrated core services to GCP, lowering hosting costs and integration latency.' }
-      ],
-      notes: [
-        'Migrated core platform services to a multi-tenant GCP environment and engineered high-performance REST APIs.',
-        'Patched 30+ critical vulnerabilities (Checkmarx/Black Duck) and configured CSP headers, neutralizing XSS risks and boosting AppSec compliance by 25% for 100K+ daily users with zero downtime.',
-        'Built automated Selenium/Serenity test suites and recovery utilities (+50% coverage, 15+ QA hrs saved/sprint, -80% ransomware RTO).',
-        'Collaborated directly on complex customer escalations, measurably increasing CSAT and system stability.'
-      ]
-    }
+    lead: [
+      {
+        id: 'lead-sdlc',
+        wide: true,
+        icon: 'claude',
+        kicker: 'Agentic SDLC · AI Tiger Team',
+        title: 'Autonomous SDLC Agents & GenAI Adoption',
+        summary: 'Cut HLD/LLD and unit test authoring time by 80% across 4 teams while driving org-wide GenAI practices.',
+        visual: `
+          <div class="gauge-row">
+            <svg class="radial-gauge" viewBox="0 0 88 88" aria-hidden="true">
+              <circle class="gauge-track" cx="44" cy="44" r="36"></circle>
+              <circle class="gauge-fill" cx="44" cy="44" r="36" style="--dash-offset: 45.2"></circle>
+            </svg>
+            <div class="gauge-copy">
+              <div class="rb-big mono">-80%</div>
+              <div class="bento-label">Authoring Time Saved</div>
+              <div class="rb-mini-pills">
+                <span class="bento-pill mono">4 Teams</span>
+                <span class="bento-pill mono">AI Tiger Team</span>
+              </div>
+            </div>
+          </div>`,
+        points: [
+          'Built end-to-end SDLC autonomous agents and reusable skills with <strong>Claude Code</strong>, automating HLD/LLD designs, customer issue triage, automated test plans, and JUnit test generation.',
+          'Adopted across <strong>4 engineering teams</strong>, reducing HLD/LLD and unit test authoring time by <strong>80%</strong>.',
+          'Active member of the <strong>AI Tiger Team</strong>, orchestrating cross-team GenAI adoption, tooling best practices, and practical generative AI workflows.'
+        ],
+        tags: ['Claude Code', 'Agentic SDLC', 'JUnit', 'AI Tiger Team']
+      },
+      {
+        id: 'lead-scale',
+        wide: true,
+        icon: 'microservices',
+        kicker: 'Performance · Quality',
+        title: 'API Throughput Scale & Zero Regressions',
+        summary: 'Boosted enterprise API throughput by 150% (2.5x) while maintaining Zero Regressions in production.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">2.5x <span class="bento-unit">(+150%)</span></span>
+            <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>Zero Regressions</span>
+          </div>
+          <div class="compare-bars" aria-hidden="true">
+            <div class="compare-row">
+              <span class="mono">Before</span>
+              <div class="bar-track"><div class="bar-fill is-muted" style="--target: 40%"></div></div>
+              <span class="mono">1.0x</span>
+            </div>
+            <div class="compare-row">
+              <span class="mono">After</span>
+              <div class="bar-track"><div class="bar-fill is-accent" style="--target: 100%"></div></div>
+              <span class="mono">2.5x</span>
+            </div>
+          </div>`,
+        points: [
+          'Designed and implemented high-impact product features boosting <strong>API throughput by 150% (2.5x)</strong> for large enterprise customers.',
+          'Strengthened system stability and elevated customer satisfaction (CSAT) across enterprise deployments.',
+          'Consistently led and shipped production code with <strong>Zero Regressions</strong>.'
+        ],
+        tags: ['Java', 'Spring Boot', 'REST APIs', 'Zero Regressions']
+      },
+      {
+        id: 'lead-sec',
+        wide: false,
+        icon: 'shield',
+        kicker: 'Security · 24/7 SRE',
+        title: 'Security Advisory & PagerDuty On-Call',
+        summary: 'Top 10 in FY26 UKG Security Tournament, Security Advisory Committee & 24/7 RCA hotfix command.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">Top 10</span>
+            <span class="bento-pill mono">24/7 PagerDuty</span>
+          </div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill is-emerald" style="--target: 92%"></div></div>`,
+        points: [
+          'Ranked <strong>Top 10 in FY26 UKG Security Tournament</strong> and serving on the <strong>UKG Security Advisory Committee</strong>.',
+          'Commanded <strong>24/7 PagerDuty</strong> on-call rotations, leading deep root-cause analyses (RCAs) and deploying rapid hotfixes for critical enterprise production escalations.'
+        ],
+        tags: ['Security Advisory', 'PagerDuty', 'RCA', 'AppSec']
+      },
+      {
+        id: 'lead-innovation',
+        wide: false,
+        icon: 'vertex',
+        kicker: 'Innovation · Brand Ambassador',
+        title: 'Rank #1 Innovator & APAC Brand Champion',
+        summary: 'Climbed from Top 10 (FY24) to Rank #1 (FY25), won Aspire 2025 1st Place & Brand Special Recognition.',
+        visual: `
+          <div class="rb-rank-chart" aria-hidden="true">
+            <div class="rb-rank-col">
+              <div class="rb-rank-bar-wrap"><div class="rb-rank-bar" style="--h: 58%"></div></div>
+              <div class="rb-rank-label mono"><span>FY24</span><strong>Top 10</strong></div>
+            </div>
+            <div class="rb-rank-col">
+              <div class="rb-rank-bar-wrap"><div class="rb-rank-bar is-accent" style="--h: 100%"></div></div>
+              <div class="rb-rank-label mono"><span>FY25</span><strong>Rank #1</strong></div>
+            </div>
+          </div>`,
+        points: [
+          'Secured <strong>1st Place</strong> at the Aspire Customer Conference Hackathon 2025 alongside multiple internal Hackathon awards.',
+          'Achieved <strong>Rank 1 (FY25)</strong> after placing <strong>Top 10 (FY24)</strong> on the UKG Innovation Leaderboard.',
+          'Selected as an <strong>APAC Brand Champion</strong> and earned the <strong>Brand Champions Special Recognition Award</strong>.'
+        ],
+        tags: ['Aspire 1st Place', 'Rank #1 FY25', 'APAC Brand Champion']
+      },
+      {
+        id: 'lead-suite',
+        wide: false,
+        icon: 'gcp',
+        kicker: 'Unified Integration · Agile',
+        title: 'GCP Suite Unification & Scrum Master',
+        summary: 'Unified Engineer bridging Scheduling & HCM on GCP while serving as Scrum Master for a 10-member team.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">Scheduling</span>
+            <span>&harr;</span>
+            <span class="rb-node is-accent">GCP Suite</span>
+            <span>&harr;</span>
+            <span class="rb-node">HCM</span>
+          </div>`,
+        points: [
+          'Led as a <strong>Unified Engineer</strong> in the Integration Team designing, developing, maintaining, and testing Scheduling products deployed on <strong>Google Cloud Platform</strong>.',
+          'Managed unification with <strong>HCM products</strong> to deliver a cohesive Suite Experience for large enterprise customers.',
+          'Served as <strong>Scrum Master</strong> for a <strong>10-member Agile team</strong>, driving sprint velocity and ceremony execution.'
+        ],
+        tags: ['GCP', 'Scheduling + HCM', 'Scrum Master (10)']
+      }
+    ],
+
+    senior: [
+      {
+        id: 'sr-security',
+        wide: true,
+        icon: 'shield',
+        kicker: 'AppSec · Code Quality',
+        title: 'Critical Security Hardening & Sonar Captain',
+        summary: 'Fixed ~99% of critical security issues, cut Black Duck alerts by 70%, and drove new Sonar issues to Zero.',
+        visual: `
+          <div class="mini-bars">
+            <div class="mini-bar-item">
+              <div class="mini-bar-top"><span>Critical Security Issues Fixed</span><strong class="mono">99%</strong></div>
+              <div class="bar-track"><div class="bar-fill is-emerald" style="--target: 99%"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="mini-bar-top"><span>Black Duck Vulnerabilities Cut</span><strong class="mono">-70%</strong></div>
+              <div class="bar-track"><div class="bar-fill is-accent" style="--target: 70%"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="mini-bar-top"><span>New SonarQube Issues (Sonar Captain)</span><strong class="mono">Zero</strong></div>
+              <div class="bar-track"><div class="bar-fill is-amber" style="--target: 100%"></div></div>
+            </div>
+          </div>`,
+        points: [
+          'Remediated nearly <strong>99% of critical security issues</strong> across the product, driving a <strong>70% reduction</strong> in Black Duck findings.',
+          'Owned team code quality as <strong>Sonar Captain</strong>, reducing the count of new Sonar issues to <strong>Zero</strong>.'
+        ],
+        tags: ['Black Duck', 'SonarQube', 'Sonar Captain', 'AppSec']
+      },
+      {
+        id: 'sr-tournament',
+        wide: true,
+        icon: 'grafana',
+        kicker: 'Security Competition · 2023',
+        title: 'Suite Security Tournament — Top 30%',
+        summary: 'Ranked 38 out of 127 participating engineers in the 2023 UKG Suite Security Tournament.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">#38 <span class="bento-unit">/ 127 Engineers</span></span>
+            <span class="bento-pill mono">Top 30%</span>
+          </div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill is-accent" style="--target: 70%"></div></div>`,
+        points: [
+          'Ranked <strong>38 out of 127 employees</strong> who competed in the <strong>Suite Security Tournament 2023</strong>.',
+          'Applied defensive coding and OWASP security best practices directly back into production Scheduling and HCM services.'
+        ],
+        tags: ['Suite Security 2023', 'OWASP', 'Secure Coding']
+      },
+      {
+        id: 'sr-auth',
+        wide: false,
+        icon: 'lock',
+        kicker: 'IAM · Enterprise APIs',
+        title: 'MFA, Auth0 & Faster Time to Value',
+        summary: 'Shipped Global Security Standards compliance (MFA/Auth0) and cross-product REST APIs.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Auth0</span>
+            <span class="bento-pill mono">MFA</span>
+            <span class="bento-pill mono">REST APIs</span>
+            <span class="bento-pill mono">Lower TTV</span>
+          </div>`,
+        points: [
+          'Developed <strong>Multi-Factor Authentication (MFA)</strong> and <strong>Auth0</strong> integrations to comply with Global Security Standards.',
+          'Built inter-product <strong>REST APIs</strong> and onboarding features that measurably reduced customer Time to Value (TTV).'
+        ],
+        tags: ['Auth0', 'MFA', 'REST APIs', 'Global Compliance']
+      },
+      {
+        id: 'sr-backlog',
+        wide: false,
+        icon: 'gcp',
+        kicker: 'Cloud SaaS · Customer Reliability',
+        title: 'GCP SaaS Migrations & Zero CE Backlog',
+        summary: 'Migrated enterprise customers to GCP SaaS and cleared Customer Escalation backlogs to Zero across 3 quarters.',
+        visual: `
+          <div class="rb-streak-row mono" aria-hidden="true">
+            <div class="rb-streak-pill">Q2 FY21<span>0 CE</span></div>
+            <div class="rb-streak-pill">Q3 FY21<span>0 CE</span></div>
+            <div class="rb-streak-pill">Q3 FY24<span>0 CE</span></div>
+          </div>`,
+        points: [
+          'Migrated enterprise customers to the <strong>SaaS Model on Google Cloud Platform</strong>.',
+          'Boosted CSAT by directly resolving Customer Escalations with high-quality fixes, reducing the CE backlog to <strong>Zero</strong> in <strong>Q2 &amp; Q3 FY21</strong> and <strong>Q3 FY24</strong>.'
+        ],
+        tags: ['GCP SaaS', 'Zero CE Backlog', 'CSAT']
+      },
+      {
+        id: 'sr-core',
+        wide: false,
+        icon: 'spring',
+        kicker: 'Platform Ownership',
+        title: 'Core Scheduling & HCM Unification',
+        summary: 'Engineered and scaled core Scheduling services and managed end-to-end HCM product integration.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">Scheduling</span>
+            <span>&rarr;</span>
+            <span class="rb-node is-accent">Core APIs</span>
+            <span>&rarr;</span>
+            <span class="rb-node">HCM</span>
+          </div>`,
+        points: [
+          'Engineered and scaled core <strong>Scheduling and HCM integration services</strong> across enterprise environments.',
+          'Maintained high reliability while evolving Scheduling capabilities to unify seamlessly with the broader HCM suite.'
+        ],
+        tags: ['Java', 'Spring Boot', 'Integration Services']
+      }
+    ],
+
+    se: [
+      {
+        id: 'se-appsec',
+        wide: true,
+        icon: 'shield',
+        kicker: 'AppSec · 100K+ Daily Users',
+        title: 'Zero-Downtime Vulnerability Patching & CSP',
+        summary: 'Patched 30+ critical vulnerabilities and boosted AppSec compliance by 25% for 100K+ daily users.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">+25% <span class="bento-unit">AppSec Compliance</span></span>
+            <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>Zero Downtime</span>
+          </div>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill is-emerald" style="--target: 85%"></div></div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">30+ Critical Patches</span>
+            <span class="bento-pill mono">CSP / XSS Shield</span>
+            <span class="bento-pill mono">100K+ Daily Users</span>
+          </div>`,
+        points: [
+          'Patched <strong>30+ critical vulnerabilities</strong> surfaced by <strong>Checkmarx and Black Duck</strong>.',
+          'Configured <strong>Content Security Policy (CSP)</strong> headers to neutralize XSS risks, boosting AppSec compliance by <strong>25% for 100K+ daily users</strong> with zero downtime.'
+        ],
+        tags: ['Checkmarx', 'Black Duck', 'CSP Headers', 'XSS Mitigation']
+      },
+      {
+        id: 'se-qa-rto',
+        wide: true,
+        icon: 'check',
+        kicker: 'Test Automation · Disaster Recovery',
+        title: 'Selenium Automation & Ransomware RTO Cut',
+        summary: 'Boosted test coverage by 50%, saved 15+ QA hrs/sprint, and cut ransomware server recovery time by 80%.',
+        visual: `
+          <div class="mini-bars">
+            <div class="mini-bar-item">
+              <div class="mini-bar-top"><span>Ransomware Server RTO Reduced</span><strong class="mono">-80%</strong></div>
+              <div class="bar-track"><div class="bar-fill is-accent" style="--target: 80%"></div></div>
+            </div>
+            <div class="mini-bar-item">
+              <div class="mini-bar-top"><span>Automated Test Coverage Boost</span><strong class="mono">+50%</strong></div>
+              <div class="bar-track"><div class="bar-fill is-emerald" style="--target: 50%"></div></div>
+            </div>
+          </div>`,
+        points: [
+          'Built automated <strong>Selenium / Serenity</strong> test suites, boosting test coverage by <strong>50%</strong> and saving <strong>15+ QA hours per sprint</strong>.',
+          'Engineered automated server recovery utilities cutting <strong>Recovery Time Objective (RTO)</strong> from ransomware attacks by <strong>80%</strong>.'
+        ],
+        tags: ['Selenium', 'Serenity', 'RTO -80%', 'QA Automation']
+      },
+      {
+        id: 'se-gcp',
+        wide: true,
+        icon: 'gcp',
+        kicker: 'Cloud Foundation · APIs',
+        title: 'Multi-Tenant GCP Migration & REST APIs',
+        summary: 'Migrated core platform services to multi-tenant GCP, lowering hosting costs and cutting latency.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Multi-Tenant GCP</span>
+            <span class="bento-pill mono">Lower Hosting Cost</span>
+            <span class="bento-pill mono">Reduced Latency</span>
+          </div>`,
+        points: [
+          'Migrated core platform services into a <strong>multi-tenant Google Cloud Platform</strong> environment.',
+          'Engineered high-performance <strong>REST APIs</strong> that reduced infrastructure hosting costs and cut cross-service integration latency.'
+        ],
+        tags: ['GCP', 'Multi-Tenant SaaS', 'REST APIs']
+      },
+      {
+        id: 'se-csat',
+        wide: true,
+        icon: 'pager',
+        kicker: 'Production Support · CSAT',
+        title: 'Complex Customer Escalations & Stability',
+        summary: 'Collaborated directly on complex customer escalations with rapid fixes lifting CSAT and stability.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Rapid Code Fixes</span>
+            <span class="bento-pill mono">Higher CSAT</span>
+            <span class="bento-pill mono">System Stability</span>
+          </div>`,
+        points: [
+          'Collaborated directly with support and engineering leads on complex production customer escalations.',
+          'Delivered rapid, high-quality code fixes that measurably increased customer satisfaction (CSAT) and platform stability.'
+        ],
+        tags: ['Customer Escalations', 'Production Fixes', 'CSAT']
+      }
+    ]
   };
 
   const PROJECTS_DATA = [
@@ -560,37 +840,92 @@
   }
 
   /* -------------------------------------------------------
-     7. Experience — UKG Role Stepper + Impact Tiles
+     7. Experience — Expandable Bento Career Progression
      ------------------------------------------------------- */
   const roleStage = document.getElementById('role-stage');
   const roleSteps = document.querySelectorAll('[data-role]');
+  const toggleRoleExpandBtn = document.getElementById('toggle-role-expand');
+  const CHEVRON_SVG = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+  function syncExpandAllButton() {
+    if (!toggleRoleExpandBtn || !roleStage) return;
+    const cards = Array.from(roleStage.querySelectorAll('.role-bento-card'));
+    const allExpanded = cards.length > 0 && cards.every((c) => c.classList.contains('is-expanded'));
+    toggleRoleExpandBtn.setAttribute('aria-expanded', String(allExpanded));
+    toggleRoleExpandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  }
+
+  function setCardExpanded(card, expanded) {
+    card.classList.toggle('is-expanded', expanded);
+    const trigger = card.querySelector('.role-bento-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', String(expanded));
+  }
 
   function renderRole(roleKey) {
     if (!roleStage) return;
-    const role = ROLES_DATA[roleKey] || ROLES_DATA.lead;
+    const cardsData = ROLES_DATA[roleKey] || ROLES_DATA.lead;
 
-    const tilesHtml = role.tiles
+    const cardsHtml = cardsData
       .map(
-        (t) => `
-      <article class="impact-tile">
-        <div class="impact-tile-top">
-          <span class="impact-tile-metric mono">${t.metric}</span>
+        (c) => `
+      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" data-card-id="${c.id}">
+        <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
+          <div class="role-bento-top">
+            <div class="role-bento-title-row">
+              <span class="role-bento-icon" aria-hidden="true">${TECH_ICONS[c.icon] || TECH_ICONS.code}</span>
+              <div>
+                <span class="role-bento-kicker mono">${c.kicker}</span>
+                <h3 class="role-bento-title">${c.title}</h3>
+              </div>
+            </div>
+            <span class="role-bento-toggle" aria-hidden="true">${CHEVRON_SVG}</span>
+          </div>
+          <div class="role-bento-visual">${c.visual}</div>
+          <p class="role-bento-summary">${c.summary}</p>
+        </button>
+        <div class="role-bento-collapse" id="panel-${c.id}">
+          <div class="role-bento-collapse-inner">
+            <div class="role-bento-details">
+              <ul class="role-bento-points">
+                ${c.points.map((pt) => `<li>${pt}</li>`).join('')}
+              </ul>
+              <div class="tech-list">
+                ${c.tags.map((t) => `<span class="tech-pill mono">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
         </div>
-        <h3 class="impact-tile-title">${t.title}</h3>
-        <p class="impact-tile-desc">${t.desc}</p>
       </article>`
       )
       .join('');
 
-    const notesHtml = role.notes.map((n) => `<li>${n}</li>`).join('');
+    roleStage.innerHTML = `<div class="role-bento-grid">${cardsHtml}</div>`;
 
-    roleStage.innerHTML = `
-      <div class="role-tiles-grid">${tilesHtml}</div>
-      <details class="role-notes-drawer">
-        <summary>View full role notes (${role.notes.length} highlights)</summary>
-        <ul>${notesHtml}</ul>
-      </details>
-    `;
+    const grid = roleStage.querySelector('.role-bento-grid');
+    roleStage.querySelectorAll('.role-bento-card').forEach((card) => {
+      const trigger = card.querySelector('.role-bento-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          const isOpen = card.classList.contains('is-expanded');
+          setCardExpanded(card, !isOpen);
+          syncExpandAllButton();
+        });
+      }
+    });
+
+    syncExpandAllButton();
+
+    if (grid) {
+      if (prefersReducedMotion) {
+        grid.classList.add('is-animated');
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            grid.classList.add('is-animated');
+          });
+        });
+      }
+    }
   }
 
   function initExperience() {
@@ -604,6 +939,17 @@
         renderRole(btn.dataset.role);
       });
     });
+
+    if (toggleRoleExpandBtn) {
+      toggleRoleExpandBtn.addEventListener('click', () => {
+        if (!roleStage) return;
+        const cards = Array.from(roleStage.querySelectorAll('.role-bento-card'));
+        const shouldExpand = !cards.every((c) => c.classList.contains('is-expanded'));
+        cards.forEach((c) => setCardExpanded(c, shouldExpand));
+        syncExpandAllButton();
+      });
+    }
+
     renderRole('lead');
   }
 
