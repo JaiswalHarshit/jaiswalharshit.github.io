@@ -2282,9 +2282,12 @@
     const contactLink = links.find((l) => l.getAttribute('href') === '#contact') || links[links.length - 1];
     let atBottom = false;
 
-    // Highlight immediately on subnav click
+    // Highlight immediately on subnav click and clear pointer focus so it doesn't linger on scroll
     links.forEach((link) => {
-      link.addEventListener('click', () => setCurrentLink(link));
+      link.addEventListener('click', (e) => {
+        setCurrentLink(link);
+        if (e.detail > 0) link.blur();
+      });
     });
 
     if (!('IntersectionObserver' in window)) return;
