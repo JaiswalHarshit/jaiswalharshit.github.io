@@ -65,138 +65,613 @@
   };
 
   const SKILLS_DATA = {
-    backend: {
-      core: [
-        { name: 'Java', sub: '6.5+ yrs · Core Enterprise', icon: 'java' },
-        { name: 'Spring Boot / MVC', sub: 'Microservices & REST APIs', icon: 'spring' },
-        { name: 'Distributed Systems', sub: 'Multi-Tenant SaaS · HLD/LLD', icon: 'microservices' },
-        { name: 'PostgreSQL & SQL', sub: 'Relational Data & Tuning', icon: 'postgres' },
-        { name: 'Redis Caching', sub: 'High-Throughput State', icon: 'redis' }
-      ],
-      secondary: [
-        { name: 'Hibernate / JPA', icon: 'spring' },
-        { name: 'Event-Driven Architecture', icon: 'microservices' },
-        { name: 'MS SQL Server', icon: 'postgres' },
-        { name: 'C# / ASP.NET MVC', icon: 'code' },
-        { name: 'C++', icon: 'code' },
-        { name: 'Dell Boomi', icon: 'microservices' },
-        { name: 'JDBC / JSP', icon: 'java' }
-      ]
-    },
-    cloud: {
-      core: [
-        { name: 'Google Cloud Platform', sub: '3x Certified · SaaS Migrations', icon: 'gcp' },
-        { name: 'Kubernetes', sub: 'Multi-Service Orchestration', icon: 'k8s' },
-        { name: 'Docker', sub: 'Containerized Workloads', icon: 'docker' },
-        { name: 'GitHub Actions', sub: 'CI/CD Pipeline Migration', icon: 'actions' },
-        { name: 'NGINX', sub: 'Load Balancing & Routing', icon: 'nginx' }
-      ],
-      secondary: [
-        { name: 'GCP Pub/Sub', icon: 'gcp' },
-        { name: 'RabbitMQ', icon: 'microservices' },
-        { name: 'Jenkins', icon: 'actions' },
-        { name: 'LaunchDarkly', icon: 'terminal' },
-        { name: 'Liquibase', icon: 'postgres' },
-        { name: 'JFrog Artifactory', icon: 'docker' },
-        { name: 'Apache Tomcat', icon: 'java' }
-      ]
-    },
-    ai: {
-      core: [
-        { name: 'Claude Code', sub: 'Autonomous SDLC Agents (4 teams)', icon: 'claude' },
-        { name: 'Google Vertex AI', sub: 'Voice & Enterprise Gen Apps', icon: 'vertex' },
-        { name: 'OpenAI Codex / API', sub: 'Automated PR Code Reviews', icon: 'openai' },
-        { name: 'GitHub Copilot', sub: 'AI Tiger Team Best Practices', icon: 'code' },
-        { name: 'Python', sub: 'AI Tooling & Automation', icon: 'python' }
-      ],
-      secondary: [
-        { name: 'Agentic SDLC', icon: 'claude' },
-        { name: 'Microsoft Copilot', icon: 'openai' },
-        { name: 'UKG BryteHub Gen App', icon: 'vertex' },
-        { name: 'Automated HLD/LLD & JUnit', icon: 'terminal' }
-      ]
-    },
-    security: {
-      core: [
-        { name: 'Wiz & AppSec / CSP', sub: 'Top 10 UKG Security FY26', icon: 'shield' },
-        { name: 'Auth0 & MFA', sub: 'Global Security Standards', icon: 'lock' },
-        { name: 'SonarQube & Checkmarx', sub: 'Zero New Sonar Issues', icon: 'check' },
-        { name: 'Grafana & Splunk', sub: 'Observability & Analytics', icon: 'grafana' },
-        { name: 'PagerDuty SRE', sub: '24/7 On-Call & Rapid RCAs', icon: 'pager' }
-      ],
-      secondary: [
-        { name: 'Black Duck (70% ↓)', icon: 'shield' },
-        { name: 'Pendo Analytics', icon: 'grafana' },
-        { name: 'Zero Regressions Delivery', icon: 'check' },
-        { name: 'Security Advisory Committee', icon: 'lock' }
-      ]
-    },
-    frontend: {
-      core: [
-        { name: 'Angular', sub: 'Enterprise Web UI', icon: 'angular' },
-        { name: 'TypeScript', sub: 'Strongly Typed Frontends', icon: 'ts' },
-        { name: 'JavaScript / HTML / CSS', sub: 'Zero-Build Responsive SPAs', icon: 'code' },
-        { name: 'JUnit / Mockito / Selenium', sub: 'TDD, BDD & +50% Coverage', icon: 'check' }
-      ],
-      secondary: [
-        { name: 'Serenity & Gherkin', icon: 'check' },
-        { name: 'Maven & Gradle', icon: 'terminal' },
-        { name: 'GitHub & Bitbucket', icon: 'code' },
-        { name: 'Postman & Jira', icon: 'terminal' },
-        { name: 'BrowserStack', icon: 'code' },
-        { name: 'IntelliJ IDEA / Eclipse / Android Studio', icon: 'terminal' },
-        { name: 'Bootstrap / AJAX / jQuery', icon: 'code' },
-        { name: 'Install4j / Power BI', icon: 'grafana' },
-        { name: 'Agile / Scrum Master', icon: 'check' }
-      ]
-    }
+    backend: [
+      {
+        id: 'sk-java-spring',
+        span: 'is-wide',
+        icon: 'java',
+        kicker: 'Core Backend · 6.5+ Years',
+        title: 'Java, Spring Boot & Microservices',
+        summary: 'Enterprise multi-tenant SaaS microservices and high-throughput REST APIs.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">REST APIs</span>
+            <span>&rarr;</span>
+            <span class="rb-node is-accent">Spring Boot</span>
+            <span>&rarr;</span>
+            <span class="rb-node">Microservices</span>
+          </div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">6.5+ Yrs Java</span>
+            <span class="bento-pill mono">2.5x API Throughput</span>
+            <span class="bento-pill mono">Zero Regressions</span>
+          </div>`,
+        points: [
+          'Architected and scaled core <strong>Scheduling &amp; HCM unification microservices</strong> in Java and Spring Boot across large enterprise deployments.',
+          'Boosted enterprise <strong>API throughput by 150% (2.5x)</strong> while maintaining Zero Regressions in production.'
+        ],
+        chips: [
+          { name: 'Java', icon: 'java' },
+          { name: 'Spring Boot', icon: 'spring' },
+          { name: 'Spring MVC', icon: 'spring' },
+          { name: 'Microservices', icon: 'microservices' },
+          { name: 'REST APIs', icon: 'microservices' },
+          { name: 'Hibernate / JPA', icon: 'spring' }
+        ]
+      },
+      {
+        id: 'sk-sysdesign-data',
+        span: 'is-wide',
+        icon: 'postgres',
+        kicker: 'Architecture & Data Layer',
+        title: 'Distributed Systems, HLD/LLD & Databases',
+        summary: 'Multi-tenant SaaS architecture, event-driven flows, relational tuning, and Redis caching.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">Multi-Tenant SaaS</span>
+            <span>&harr;</span>
+            <span class="rb-node is-accent">PostgreSQL + Redis</span>
+          </div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">HLD / LLD</span>
+            <span class="bento-pill mono">Event-Driven</span>
+            <span class="bento-pill mono">Low Latency</span>
+          </div>`,
+        points: [
+          'Designed <strong>HLD/LLD</strong> architectures for distributed, multi-tenant SaaS systems with <strong>PostgreSQL</strong>, <strong>MS SQL Server</strong>, and <strong>Redis</strong> caching.',
+          'Built cross-product enterprise integrations using event-driven patterns and <strong>Dell Boomi</strong>.'
+        ],
+        chips: [
+          { name: 'Distributed Systems', icon: 'microservices' },
+          { name: 'Multi-Tenant / SaaS', icon: 'gcp' },
+          { name: 'System Design (HLD/LLD)', icon: 'microservices' },
+          { name: 'Event-Driven Architecture', icon: 'microservices' },
+          { name: 'PostgreSQL', icon: 'postgres' },
+          { name: 'Redis', icon: 'redis' },
+          { name: 'MS SQL Server', icon: 'postgres' },
+          { name: 'SQL', icon: 'postgres' },
+          { name: 'Dell Boomi', icon: 'microservices' }
+        ]
+      },
+      {
+        id: 'sk-polyglot',
+        span: 'is-full',
+        icon: 'code',
+        kicker: 'Additional Languages & Enterprise Web',
+        title: 'Polyglot Engineering & Legacy Modernization',
+        summary: 'C++, C# / ASP.NET MVC (Aspire Hackathon prototypes), JDBC, and JSP modernization.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">C# / .NET Aspire Prototypes</span>
+            <span class="bento-pill mono">C++</span>
+            <span class="bento-pill mono">JDBC &amp; JSP</span>
+          </div>`,
+        points: [
+          'Shipped winning customer-facing prototypes (<strong>Rollback Crew</strong> 1st Place, <strong>Rehire Pioneers</strong> 2nd Place) using <strong>C# / .NET Framework</strong> and <strong>SQL Server</strong>.',
+          'Maintained and modernized legacy enterprise <strong>JSP / JDBC</strong> modules during cloud SaaS migrations.'
+        ],
+        chips: [
+          { name: 'C++', icon: 'code' },
+          { name: 'C#', icon: 'code' },
+          { name: 'ASP.NET MVC', icon: 'code' },
+          { name: 'JDBC', icon: 'java' },
+          { name: 'JSP', icon: 'java' }
+        ]
+      }
+    ],
+
+    cloud: [
+      {
+        id: 'sk-gcp-msg',
+        span: 'is-wide',
+        icon: 'gcp',
+        kicker: '3x Google Cloud Certified',
+        title: 'Google Cloud Platform & Event Streaming',
+        summary: 'Enterprise SaaS migrations to GCP paired with Pub/Sub and RabbitMQ async messaging.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">3x <span class="bento-unit">GCP Certified</span></span>
+            <span class="bento-pill mono">SaaS Migrations</span>
+          </div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Cloud Architect</span>
+            <span class="bento-pill mono">GenAI Leader</span>
+            <span class="bento-pill mono">Cloud Engineer</span>
+          </div>`,
+        points: [
+          'Migrated core platform services and enterprise customers to a <strong>multi-tenant GCP SaaS</strong> environment, lowering hosting costs and integration latency.',
+          'Engineered resilient asynchronous messaging pipelines using <strong>Google Cloud Pub/Sub</strong> and <strong>RabbitMQ</strong>.'
+        ],
+        chips: [
+          { name: 'Google Cloud Platform', icon: 'gcp' },
+          { name: 'Google Cloud Pub/Sub', icon: 'gcp' },
+          { name: 'RabbitMQ', icon: 'microservices' }
+        ]
+      },
+      {
+        id: 'sk-k8s-infra',
+        span: 'is-wide',
+        icon: 'k8s',
+        kicker: 'Containers & Traffic Routing',
+        title: 'Kubernetes, Docker & NGINX Infrastructure',
+        summary: 'Containerized multi-service deployments orchestrated on Kubernetes behind NGINX load balancers.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">Docker</span>
+            <span>&rarr;</span>
+            <span class="rb-node is-accent">Kubernetes</span>
+            <span>&rarr;</span>
+            <span class="rb-node">NGINX</span>
+          </div>`,
+        points: [
+          'Deployed and operated containerized Spring Boot microservices on <strong>Kubernetes</strong> with <strong>Docker</strong> and <strong>NGINX</strong> routing.',
+          'Managed artifact registries via <strong>JFrog Artifactory</strong> and servlet workloads on <strong>Apache Tomcat</strong>.'
+        ],
+        chips: [
+          { name: 'Kubernetes', icon: 'k8s' },
+          { name: 'Docker', icon: 'docker' },
+          { name: 'NGINX', icon: 'nginx' },
+          { name: 'JFrog Artifactory', icon: 'docker' },
+          { name: 'Apache Tomcat', icon: 'java' }
+        ]
+      },
+      {
+        id: 'sk-cicd',
+        span: 'is-full',
+        icon: 'actions',
+        kicker: 'CI/CD & Progressive Delivery',
+        title: 'GitHub Actions, Jenkins, Feature Flags & Schema Migrations',
+        summary: 'Award-winning WFM deployment migration to GitHub Actions, progressive rollouts, and DB migrations.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">CelebrateU! Bronze · CI/CD</span>
+            <span class="bento-pill mono">LaunchDarkly Flags</span>
+            <span class="bento-pill mono">Liquibase Migrations</span>
+          </div>`,
+        points: [
+          'Earned a <strong>CelebrateU! Bronze Award</strong> for migrating WFM deployment pipelines to <strong>GitHub Actions</strong> for stability and robustness.',
+          'Controlled safe enterprise rollouts with <strong>LaunchDarkly</strong> feature flags and versioned schema updates with <strong>Liquibase</strong>.'
+        ],
+        chips: [
+          { name: 'GitHub Actions', icon: 'actions' },
+          { name: 'Jenkins', icon: 'actions' },
+          { name: 'LaunchDarkly', icon: 'terminal' },
+          { name: 'Liquibase', icon: 'postgres' }
+        ]
+      }
+    ],
+
+    ai: [
+      {
+        id: 'sk-claude',
+        span: 'is-wide',
+        icon: 'claude',
+        kicker: 'AI Tiger Team · Autonomous Engineering',
+        title: 'Claude Code & Agentic SDLC Workflows',
+        summary: 'Built autonomous SDLC agents cutting HLD/LLD and unit test authoring time by 80% across 4 teams.',
+        visual: `
+          <div class="rb-node-diagram mono" aria-hidden="true">
+            <span class="rb-node">HLD / Triage</span>
+            <span>&rarr;</span>
+            <span class="rb-node is-accent">Claude Code</span>
+            <span>&rarr;</span>
+            <span class="rb-node">Tests / PR</span>
+          </div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">-80% Authoring Time</span>
+            <span class="bento-pill mono">4 Teams Adopted</span>
+          </div>`,
+        points: [
+          'Built end-to-end <strong>Agentic SDLC</strong> skills and autonomous agents in <strong>Claude Code</strong> for HLD/LLD design, customer issue triage, test plans, and JUnit generation.',
+          'Orchestrated cross-team generative AI tooling best practices as an active member of the <strong>AI Tiger Team</strong>.'
+        ],
+        chips: [
+          { name: 'Claude Code', icon: 'claude' },
+          { name: 'Agentic SDLC', icon: 'claude' }
+        ]
+      },
+      {
+        id: 'sk-vertex',
+        span: 'is-wide',
+        icon: 'vertex',
+        kicker: 'Enterprise GenAI Applications',
+        title: 'Google Vertex AI & Conversational Agents',
+        summary: 'Powered 1st-place voice AI agents (UKG Co-Pilot), Meeting Master, Genie, and Jira Buddy.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="tier-tag is-gold mono">1st Place · UKG Co-Pilot</span>
+            <span class="bento-pill mono">Meeting Master</span>
+            <span class="bento-pill mono">Genie</span>
+            <span class="bento-pill mono">Jira Buddy</span>
+          </div>`,
+        points: [
+          'Engineered <strong>UKG Co-Pilot</strong> (1st Place voice-assisted AI agent), <strong>Meeting Master</strong> (transcription &amp; Q&amp;A), and <strong>Genie</strong> (troubleshooting agent) on <strong>Google Vertex AI</strong>.',
+          'Integrated <strong>UKG BryteHub Gen App</strong> with Jira to automate ticket creation in <strong>Jira Buddy</strong>.'
+        ],
+        chips: [
+          { name: 'Google Vertex AI', icon: 'vertex' },
+          { name: 'UKG BryteHub Gen App', icon: 'vertex' }
+        ]
+      },
+      {
+        id: 'sk-openai-py',
+        span: 'is-full',
+        icon: 'openai',
+        kicker: 'Developer Copilots & Automation',
+        title: 'OpenAI Codex / API, GitHub Copilot & Python',
+        summary: 'Automated PR code reviews, MS Teams time-off Copilot apps, and Python AI utilities.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">AI Assisted Code Review</span>
+            <span class="bento-pill mono">Ukrew Time-Off</span>
+            <span class="bento-pill mono">Python Tooling</span>
+          </div>`,
+        points: [
+          'Built <strong>AI Assisted Code Review</strong> using <strong>OpenAI APIs</strong> and <strong>Python</strong> to deliver automated, actionable PR feedback.',
+          'Developed <strong>Ukrew Time-Off</strong> (MS Teams chat app) with Microsoft Copilot and championed <strong>GitHub Copilot</strong> workflows.'
+        ],
+        chips: [
+          { name: 'OpenAI Codex / API', icon: 'openai' },
+          { name: 'GitHub Copilot', icon: 'code' },
+          { name: 'Microsoft Copilot', icon: 'openai' },
+          { name: 'Python', icon: 'python' }
+        ]
+      }
+    ],
+
+    security: [
+      {
+        id: 'sk-appsec-iam',
+        span: 'is-wide',
+        icon: 'shield',
+        kicker: 'UKG Security Advisory Committee',
+        title: 'AppSec, IAM, Wiz & Global Security Compliance',
+        summary: 'Top 10 FY26 Security Tournament, +25% AppSec compliance for 100K+ daily users, Auth0 & MFA.',
+        visual: `
+          <div class="rb-stat-row">
+            <span class="rb-big mono">Top 10 <span class="bento-unit">FY26 Security</span></span>
+            <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>100K+ Users</span>
+          </div>
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Wiz</span>
+            <span class="bento-pill mono">Auth0 &amp; MFA</span>
+            <span class="bento-pill mono">CSP / XSS Shield</span>
+          </div>`,
+        points: [
+          'Shipped <strong>Multi-Factor Authentication (MFA)</strong> and <strong>Auth0</strong> integrations complying with Global Security Standards.',
+          'Configured <strong>CSP headers</strong> neutralizing XSS risks and boosting AppSec compliance by <strong>25% for 100K+ daily users</strong> with zero downtime.'
+        ],
+        chips: [
+          { name: 'Wiz', icon: 'shield' },
+          { name: 'Auth0', icon: 'lock' },
+          { name: 'MFA', icon: 'lock' },
+          { name: 'CSP / AppSec', icon: 'shield' }
+        ]
+      },
+      {
+        id: 'sk-codequality',
+        span: 'is-wide',
+        icon: 'check',
+        kicker: 'Sonar Captain · Vulnerability Remediation',
+        title: 'SonarQube, Checkmarx & Black Duck',
+        summary: 'Fixed ~99% of critical security issues, cut Black Duck alerts by 70%, and hit Zero new Sonar issues.',
+        visual: `
+          <div class="rb-streak-row mono" aria-hidden="true">
+            <div class="rb-streak-pill">99%<span>Critical Fixed</span></div>
+            <div class="rb-streak-pill">-70%<span>Black Duck</span></div>
+            <div class="rb-streak-pill">Zero<span>New Sonar</span></div>
+          </div>`,
+        points: [
+          'Served as <strong>Sonar Captain</strong> driving new <strong>SonarQube</strong> issues to Zero while remediating 30+ <strong>Checkmarx</strong> and <strong>Black Duck</strong> vulnerabilities.',
+          'Reduced overall Black Duck security findings by <strong>70%</strong> across enterprise releases.'
+        ],
+        chips: [
+          { name: 'SonarQube', icon: 'check' },
+          { name: 'Checkmarx', icon: 'shield' },
+          { name: 'Black Duck', icon: 'shield' }
+        ]
+      },
+      {
+        id: 'sk-obs-sre',
+        span: 'is-full',
+        icon: 'pager',
+        kicker: 'Observability & 24/7 Production Reliability',
+        title: 'Grafana, Splunk, PagerDuty & Pendo Analytics',
+        summary: '24/7 PagerDuty on-call RCA command, production telemetry, and 1st-place Pendo analytics.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>24/7 PagerDuty SRE</span>
+            <span class="bento-pill mono">CelebrateU! Silver</span>
+            <span class="tier-tag is-gold mono">1st Place · Pendo</span>
+          </div>`,
+        points: [
+          'Commanded <strong>24/7 PagerDuty</strong> on-call rotations using <strong>Grafana</strong> and <strong>Splunk</strong> for rapid root-cause analyses and critical customer hotfixes.',
+          'Won <strong>1st Place</strong> in the 48 Hours Explore Challenge building <strong>UKG TourMaster</strong> with <strong>Pendo</strong> analytics.'
+        ],
+        chips: [
+          { name: 'Grafana', icon: 'grafana' },
+          { name: 'Splunk', icon: 'grafana' },
+          { name: 'PagerDuty', icon: 'pager' },
+          { name: 'Pendo', icon: 'grafana' }
+        ]
+      }
+    ],
+
+    frontend: [
+      {
+        id: 'sk-ui',
+        span: 'is-wide',
+        icon: 'angular',
+        kicker: 'Frontend Engineering',
+        title: 'Angular, TypeScript & Responsive Web UI',
+        summary: 'Enterprise Angular SPAs, strongly typed TypeScript interfaces, and zero-dependency modern HTML/CSS/JS.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Angular</span>
+            <span class="bento-pill mono">TypeScript</span>
+            <span class="bento-pill mono">HTML5 / CSS3 / ES6+</span>
+          </div>`,
+        points: [
+          'Built responsive enterprise UIs with <strong>Angular</strong>, <strong>TypeScript</strong>, <strong>JavaScript</strong>, and modern <strong>HTML/CSS</strong>.',
+          'Supported and modernized interactive web modules utilizing <strong>Bootstrap</strong>, <strong>AJAX</strong>, and <strong>jQuery</strong>.'
+        ],
+        chips: [
+          { name: 'Angular', icon: 'angular' },
+          { name: 'TypeScript', icon: 'ts' },
+          { name: 'JavaScript', icon: 'code' },
+          { name: 'HTML / CSS', icon: 'code' },
+          { name: 'Bootstrap', icon: 'code' },
+          { name: 'AJAX', icon: 'code' },
+          { name: 'jQuery', icon: 'code' }
+        ]
+      },
+      {
+        id: 'sk-qa-agile',
+        span: 'is-wide',
+        icon: 'check',
+        kicker: 'Test Automation & Agile Leadership',
+        title: 'TDD, BDD Automation & Scrum Master',
+        summary: '+50% automated test coverage, 15+ QA hrs/sprint saved, and Scrum Master for a 10-member team.',
+        visual: `
+          <div class="rb-streak-row mono" aria-hidden="true">
+            <div class="rb-streak-pill">+50%<span>Coverage</span></div>
+            <div class="rb-streak-pill">15+ Hrs<span>QA Saved</span></div>
+            <div class="rb-streak-pill">10 Devs<span>Scrum Master</span></div>
+          </div>`,
+        points: [
+          'Built automated <strong>Selenium / Serenity</strong> (<strong>Gherkin</strong> BDD) suites boosting coverage by <strong>50%</strong> and saving <strong>15+ QA hours per sprint</strong>, alongside <strong>JUnit / Mockito</strong> TDD suites.',
+          'Served as <strong>Scrum Master</strong> for a 10-member <strong>Agile / Scrum</strong> team driving sprint velocity and ceremony execution.'
+        ],
+        chips: [
+          { name: 'JUnit', icon: 'check' },
+          { name: 'Mockito', icon: 'check' },
+          { name: 'Selenium', icon: 'check' },
+          { name: 'Serenity', icon: 'check' },
+          { name: 'Gherkin', icon: 'check' },
+          { name: 'TDD', icon: 'check' },
+          { name: 'BDD', icon: 'check' },
+          { name: 'Agile', icon: 'check' },
+          { name: 'Scrum', icon: 'check' }
+        ]
+      },
+      {
+        id: 'sk-devtools',
+        span: 'is-full',
+        icon: 'terminal',
+        kicker: 'Build, VCS & Developer Ecosystem',
+        title: 'Build Pipelines, Version Control, IDEs & BI Tools',
+        summary: 'Complete daily engineering toolchain from Maven/Gradle and GitHub/Bitbucket to IntelliJ, Postman, and Power BI.',
+        visual: `
+          <div class="rb-mini-pills">
+            <span class="bento-pill mono">Maven &amp; Gradle</span>
+            <span class="bento-pill mono">GitHub &amp; Bitbucket</span>
+            <span class="bento-pill mono">Postman &amp; Jira</span>
+            <span class="bento-pill mono">Power BI</span>
+          </div>`,
+        points: [
+          'Standardized build, API testing, cross-browser validation, and installer packaging workflows across enterprise Java/Angular repositories.'
+        ],
+        chips: [
+          { name: 'Maven', icon: 'terminal' },
+          { name: 'Gradle', icon: 'terminal' },
+          { name: 'GitHub', icon: 'code' },
+          { name: 'Bitbucket', icon: 'code' },
+          { name: 'Postman', icon: 'terminal' },
+          { name: 'Jira', icon: 'terminal' },
+          { name: 'BrowserStack', icon: 'code' },
+          { name: 'IntelliJ IDEA', icon: 'terminal' },
+          { name: 'Eclipse IDE', icon: 'terminal' },
+          { name: 'Android Studio', icon: 'terminal' },
+          { name: 'Install4j', icon: 'terminal' },
+          { name: 'Power BI', icon: 'grafana' }
+        ]
+      }
+    ]
   };
 
   const IMPACT_METRICS = [
     {
       id: 'throughput',
-      label: 'API Throughput Gain',
+      cat: 'scale',
+      tone: 'accent',
+      icon: 'microservices',
+      label: 'API Throughput Gain (2.5x)',
       value: '+150%',
       barPct: 100,
       role: 'Lead Software Engineer · 2025–Present',
       title: '2.5x API Throughput for Large Enterprise Customers',
-      desc: 'Designed and implemented high-throughput Scheduling & HCM integration features on GCP, strengthening system stability and lifting enterprise CSAT with Zero Regressions.'
+      desc: 'Designed and implemented high-throughput Scheduling & HCM unification features on GCP, strengthening system stability and lifting enterprise CSAT with Zero Regressions.',
+      tags: ['Java', 'Spring Boot', 'GCP', 'Zero Regressions']
     },
     {
       id: 'sdlc',
+      cat: 'scale',
+      tone: 'accent',
+      icon: 'claude',
       label: 'SDLC Authoring Time Cut',
       value: '-80%',
       barPct: 80,
       role: 'Lead Software Engineer · AI Tiger Team',
       title: 'Autonomous Claude Code SDLC Agents Across 4 Teams',
-      desc: 'Built end-to-end autonomous agents and skills automating HLD/LLD designs, customer issue triage, automated test plans, and JUnit generation—adopted by 4 engineering teams.'
+      desc: 'Built end-to-end autonomous agents and skills automating HLD/LLD designs, customer issue triage, automated test plans, and JUnit generation—adopted by 4 engineering teams.',
+      tags: ['Claude Code', 'Agentic SDLC', '4 Teams', 'JUnit']
+    },
+    {
+      id: 'critsec',
+      cat: 'security',
+      tone: 'emerald',
+      icon: 'shield',
+      label: 'Critical Security Issues Fixed',
+      value: '99%',
+      barPct: 99,
+      role: 'Senior Software Engineer · 2022–2024',
+      title: '99% of Critical Product Security Vulnerabilities Remediated',
+      desc: 'Led product-wide critical vulnerability remediation across Scheduling & HCM services while serving as Sonar Captain and driving new Sonar issues to Zero.',
+      tags: ['AppSec', 'Black Duck', 'Sonar Captain', 'OWASP']
     },
     {
       id: 'rto',
-      label: 'Ransomware Recovery Time Cut',
+      cat: 'security',
+      tone: 'emerald',
+      icon: 'pager',
+      label: 'Ransomware Recovery Time (RTO) Cut',
       value: '-80%',
       barPct: 80,
       role: 'Software Engineer · 2020–2022',
       title: '80% Faster Server Recovery Time Objective (RTO)',
-      desc: 'Engineered automated server recovery utilities alongside Selenium/Serenity test suites, drastically shrinking recovery timelines during ransomware scenarios.'
+      desc: 'Engineered automated server recovery utilities to drastically shrink server recovery timelines during ransomware scenarios and strengthen disaster recovery.',
+      tags: ['Disaster Recovery', 'RTO -80%', 'Automation']
     },
     {
-      id: 'security',
-      label: 'Black Duck Security Issues Reduced',
+      id: 'blackduck',
+      cat: 'security',
+      tone: 'emerald',
+      icon: 'lock',
+      label: 'Black Duck Security Alerts Reduced',
       value: '-70%',
       barPct: 70,
       role: 'Senior Software Engineer · 2022–2024',
-      title: '99% of Critical Security Issues Remediated',
-      desc: 'Resolved nearly 99% of critical product vulnerabilities, cutting Black Duck issues by 70%, driving new Sonar issues to Zero as Sonar Captain, and ranking Top 10 in FY26 UKG Security Tournament.'
+      title: '70% Reduction in Black Duck Security Findings',
+      desc: 'Systematically upgraded vulnerable dependencies and hardened enterprise libraries, reducing Black Duck security issues by 70% across production deployments.',
+      tags: ['Black Duck', 'Dependency Hardening', 'Security Advisory']
+    },
+    {
+      id: 'appsec',
+      cat: 'security',
+      tone: 'emerald',
+      icon: 'shield',
+      label: 'AppSec Compliance Boost (100K+ Users)',
+      value: '+25%',
+      barPct: 62,
+      role: 'Software Engineer · 2020–2022',
+      title: '+25% AppSec Compliance for 100K+ Daily Users (Zero Downtime)',
+      desc: 'Patched 30+ critical Checkmarx/Black Duck vulnerabilities and configured Content Security Policy (CSP) headers to neutralize XSS risks with zero downtime.',
+      tags: ['100K+ Daily Users', '30+ Patches', 'CSP / XSS', 'Zero Downtime']
     },
     {
       id: 'coverage',
+      cat: 'quality',
+      tone: 'amber',
+      icon: 'check',
       label: 'Automated Test Coverage Boost',
       value: '+50%',
       barPct: 50,
       role: 'Software Engineer · 2020–2022',
-      title: '+50% Coverage & 15+ QA Hours Saved Per Sprint',
-      desc: 'Built automated Selenium/Serenity test suites for core platform workflows while patching 30+ Checkmarx/Black Duck vulnerabilities and boosting AppSec compliance by 25% for 100K+ daily users.'
+      title: '+50% Test Coverage & 15+ QA Hours Saved Per Sprint',
+      desc: 'Built automated Selenium/Serenity regression test suites for core platform workflows, boosting coverage by 50% and saving 15+ QA hours every sprint.',
+      tags: ['Selenium', 'Serenity', '15+ QA Hrs/Sprint', 'BDD']
+    }
+  ];
+
+  const IMPACT_BENTO_CARDS = [
+    {
+      id: 'imp-zero',
+      wide: true,
+      icon: 'check',
+      kicker: 'Quality & Reliability',
+      title: 'Zero-Defect Track Record',
+      summary: 'Zero Regressions in Lead SE delivery, Zero new Sonar issues as Sonar Captain, and Zero CE backlog across 3 quarters.',
+      visual: `
+        <div class="rb-streak-row mono" aria-hidden="true">
+          <div class="rb-streak-pill">0 Regressions<span>Lead SE</span></div>
+          <div class="rb-streak-pill">0 New Sonar<span>Sonar Captain</span></div>
+          <div class="rb-streak-pill">0 CE Backlog<span>3 Quarters</span></div>
+        </div>`,
+      points: [
+        'Consistently led and delivered high-quality production features with <strong>Zero Regressions</strong>.',
+        'Managed <strong>Sonar Captain</strong> responsibilities, reducing new SonarQube issues to <strong>Zero</strong>.',
+        'Cleared Customer Escalation (CE) backlogs to <strong>Zero</strong> in <strong>Q2 &amp; Q3 FY21</strong> and <strong>Q3 FY24</strong>.'
+      ],
+      tags: ['Zero Regressions', 'Sonar Captain', 'Q2/Q3 FY21 & Q3 FY24']
+    },
+    {
+      id: 'imp-scale-sec',
+      wide: true,
+      icon: 'shield',
+      kicker: 'Enterprise Scale · AppSec',
+      title: 'Enterprise Security at 100K+ Daily Users',
+      summary: 'Hardened production apps for 100K+ daily users with 30+ patches, CSP/XSS defense, MFA & Auth0 — zero downtime.',
+      visual: `
+        <div class="rb-stat-row">
+          <span class="rb-big mono">100K+ <span class="bento-unit">Daily Users</span></span>
+          <span class="rb-pulse-pill mono"><span class="rb-pulse-dot" aria-hidden="true"></span>Zero Downtime</span>
+        </div>
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">30+ Critical Patches</span>
+          <span class="bento-pill mono">CSP / XSS Shield</span>
+          <span class="bento-pill mono">Auth0 &amp; MFA</span>
+        </div>`,
+      points: [
+        'Patched <strong>30+ critical vulnerabilities</strong> (Checkmarx / Black Duck) and configured <strong>CSP headers</strong> neutralizing XSS risks for <strong>100K+ daily users</strong> with zero downtime.',
+        'Implemented <strong>Multi-Factor Authentication (MFA)</strong> and <strong>Auth0</strong> to comply with Global Security Standards.',
+        'Commanded <strong>24/7 PagerDuty</strong> on-call rotations for rapid RCAs and critical production hotfixes.'
+      ],
+      tags: ['100K+ Users', 'CSP / AppSec', 'Auth0 & MFA', '24/7 PagerDuty']
+    },
+    {
+      id: 'imp-velocity',
+      wide: true,
+      icon: 'claude',
+      kicker: 'Engineering Velocity · Leadership',
+      title: 'Operational Velocity & Team Leadership',
+      summary: 'Saved 15+ QA hrs/sprint, scaled Claude Code agents to 4 teams, and served as Scrum Master for a 10-member team.',
+      visual: `
+        <div class="rb-streak-row mono" aria-hidden="true">
+          <div class="rb-streak-pill">15+ Hrs<span>QA Saved/Sprint</span></div>
+          <div class="rb-streak-pill">4 Teams<span>Claude Agents</span></div>
+          <div class="rb-streak-pill">10 Devs<span>Scrum Master</span></div>
+        </div>`,
+      points: [
+        'Saved <strong>15+ QA hours per sprint</strong> through automated Selenium/Serenity test suites (+50% coverage).',
+        'Scaled autonomous <strong>Claude Code</strong> SDLC agents across <strong>4 teams</strong> (-80% HLD/LLD &amp; unit test authoring time) as part of the <strong>AI Tiger Team</strong>.',
+        'Served as <strong>Scrum Master</strong> for a <strong>10-member Agile team</strong>, driving sprint velocity and ceremony execution.'
+      ],
+      tags: ['15+ QA Hrs/Sprint', 'AI Tiger Team', 'Scrum Master (10)']
+    },
+    {
+      id: 'imp-trajectory',
+      wide: true,
+      icon: 'grafana',
+      kicker: 'Org-Wide Recognition',
+      title: 'Innovation & Security Ranking Trajectory',
+      summary: 'Climbed to Rank #1 (FY25) on UKG Innovation Leaderboard and Top 10 (FY26) in UKG Security Tournament.',
+      visual: `
+        <div class="rb-dual-track mono" aria-hidden="true">
+          <div class="rb-mini-track">
+            <span>Innovation Leaderboard</span>
+            <strong>Top 10 (FY24) &rarr; Rank #1 (FY25)</strong>
+          </div>
+          <div class="rb-mini-track">
+            <span>UKG Security Tournament</span>
+            <strong>#38/127 ('23) &rarr; Top 10 (FY26)</strong>
+          </div>
+        </div>`,
+      points: [
+        'Rose from <strong>Top 10 (FY24)</strong> to <strong>Rank #1 (FY25)</strong> on the UKG Innovation Leaderboard, winning <strong>1st Place</strong> at Aspire Live Hackathon 2025.',
+        'Advanced from <strong>Rank 38 / 127 (2023)</strong> to <strong>Top 10 (FY26)</strong> in the UKG Security Tournament and joined the <strong>UKG Security Advisory Committee</strong>.',
+        'Selected as <strong>APAC Brand Champion 2026</strong> and awarded the <strong>Brand Champions Special Recognition Award</strong>.'
+      ],
+      tags: ['Rank #1 FY25', 'Top 10 Security FY26', 'Security Advisory', 'APAC Brand Champion']
     }
   ];
 
@@ -1126,10 +1601,10 @@
   }
 
   /* -------------------------------------------------------
-     4. Clickable GCP Cert Chips
+     4. Clickable GCP Cert Cards & Hero Interactions
      ------------------------------------------------------- */
   function initCertChips() {
-    document.querySelectorAll('.cert-chip').forEach((btn) => {
+    document.querySelectorAll('[data-cert]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const cert = CERT_DETAILS[btn.dataset.cert];
         if (cert) openModal(cert);
@@ -1137,108 +1612,331 @@
     });
   }
 
+  function initHeroInteractions() {
+    // 1. Cursor spotlight tracking on GCP & Bento cards
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('.js-spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // 2. Quick-jump domain pills activate the target Skills pillar tab
+    document.querySelectorAll('.js-domain-jump').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetTab = link.dataset.jumpSkill;
+        if (targetTab) activateSkillTab(targetTab);
+      });
+    });
+
+    // 3. Smooth numeric count-ups on hero metrics
+    const counters = Array.from(document.querySelectorAll('[data-count-to]'));
+    if (!counters.length || prefersReducedMotion) return;
+
+    const animateCounter = (el) => {
+      const target = parseFloat(el.dataset.countTo);
+      if (Number.isNaN(target)) return;
+      const decimals = parseInt(el.dataset.countDecimals || '0', 10);
+      const prefix = el.dataset.countPrefix || '';
+      const suffix = el.dataset.countSuffix || '';
+      const duration = 900;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const counterObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      counters.forEach((el) => counterObs.observe(el));
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }
+
   /* -------------------------------------------------------
-     5. Interactive Skills Stage (with Inline SVG Icons)
+     5. Interactive Skills Stage — Expandable Bento Stack
      ------------------------------------------------------- */
   const skillsStage = document.getElementById('skills-stage');
   const skillTabs = document.querySelectorAll('[data-skill-tab]');
+  const skillJumpBtns = document.querySelectorAll('[data-skill-jump]');
+  const toggleSkillsExpandBtn = document.getElementById('toggle-skills-expand');
+
+  function syncSkillsExpandAll() {
+    if (!toggleSkillsExpandBtn || !skillsStage) return;
+    const cards = Array.from(skillsStage.querySelectorAll('.role-bento-card'));
+    const allExpanded = cards.length > 0 && cards.every((c) => c.classList.contains('is-expanded'));
+    toggleSkillsExpandBtn.setAttribute('aria-expanded', String(allExpanded));
+    toggleSkillsExpandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  }
 
   function renderSkills(tabKey) {
     if (!skillsStage) return;
-    const data = SKILLS_DATA[tabKey] || SKILLS_DATA.backend;
+    const cardsData = SKILLS_DATA[tabKey] || SKILLS_DATA.backend;
 
-    const coreHtml = data.core
+    const cardsHtml = cardsData
       .map(
-        (s) => `
-      <article class="skill-card">
-        <div class="skill-card-top">
-          <span class="tech-icon-box" aria-hidden="true">${TECH_ICONS[s.icon] || TECH_ICONS.code}</span>
-          <div class="skill-card-meta">
-            <div class="skill-card-name">${s.name}</div>
-            <div class="skill-card-sub">${s.sub}</div>
+        (c) => `
+      <article class="role-bento-card ${c.span || 'is-wide'}" data-card-id="${c.id}">
+        <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
+          <div class="role-bento-top">
+            <div class="role-bento-title-row">
+              <span class="role-bento-icon" aria-hidden="true">${TECH_ICONS[c.icon] || TECH_ICONS.code}</span>
+              <div>
+                <span class="role-bento-kicker mono">${c.kicker}</span>
+                <h3 class="role-bento-title">${c.title}</h3>
+              </div>
+            </div>
+            <span class="role-bento-toggle" aria-hidden="true">${CHEVRON_SVG}</span>
+          </div>
+          <div class="role-bento-visual">${c.visual}</div>
+          <p class="role-bento-summary">${c.summary}</p>
+        </button>
+        <div class="role-bento-collapse" id="panel-${c.id}">
+          <div class="role-bento-collapse-inner">
+            <div class="role-bento-details">
+              <ul class="role-bento-points">
+                ${c.points.map((pt) => `<li>${pt}</li>`).join('')}
+              </ul>
+              <div class="tech-chip-row">
+                ${c.chips
+                  .map(
+                    (ch) => `
+                  <span class="tech-chip">
+                    ${TECH_ICONS[ch.icon] || TECH_ICONS.code}
+                    <span>${ch.name}</span>
+                  </span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
           </div>
         </div>
       </article>`
       )
       .join('');
 
-    const secondaryHtml = data.secondary
-      .map(
-        (s) => `
-      <span class="tech-chip">
-        ${TECH_ICONS[s.icon] || TECH_ICONS.code}
-        <span>${s.name}</span>
-      </span>`
-      )
-      .join('');
+    skillsStage.innerHTML = `<div class="role-bento-grid is-animated">${cardsHtml}</div>`;
 
-    skillsStage.innerHTML = `
-      <div class="skills-core-grid">${coreHtml}</div>
-      <div class="skill-secondary-wrap">
-        <span class="skill-secondary-label mono">Ecosystem &amp; Supporting Tools</span>
-        <div class="tech-chip-row">${secondaryHtml}</div>
-      </div>
-    `;
+    skillsStage.querySelectorAll('.role-bento-card').forEach((card) => {
+      const trigger = card.querySelector('.role-bento-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          setCardExpanded(card, !card.classList.contains('is-expanded'));
+          syncSkillsExpandAll();
+        });
+      }
+    });
+
     skillsStage.classList.add('is-visible');
+    syncSkillsExpandAll();
+  }
+
+  function activateSkillTab(tabKey) {
+    skillTabs.forEach((t) => {
+      const active = t.dataset.skillTab === tabKey;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    renderSkills(tabKey);
   }
 
   function initSkills() {
     skillTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        skillTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        renderSkills(tab.dataset.skillTab);
-      });
+      tab.addEventListener('click', () => activateSkillTab(tab.dataset.skillTab));
     });
+
+    skillJumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => activateSkillTab(btn.dataset.skillJump));
+    });
+
+    if (toggleSkillsExpandBtn) {
+      toggleSkillsExpandBtn.addEventListener('click', () => {
+        if (!skillsStage) return;
+        const cards = Array.from(skillsStage.querySelectorAll('.role-bento-card'));
+        const shouldExpand = !cards.every((c) => c.classList.contains('is-expanded'));
+        cards.forEach((c) => setCardExpanded(c, shouldExpand));
+        syncSkillsExpandAll();
+      });
+    }
+
     renderSkills('backend');
   }
 
   /* -------------------------------------------------------
-     6. Interactive Engineering Impact Bar Chart
+     6. Interactive Engineering Impact Hub (Chart + Bento)
      ------------------------------------------------------- */
   const impactChart = document.getElementById('impact-chart');
   const impactDetail = document.getElementById('impact-detail');
+  const impactBento = document.getElementById('impact-bento');
+  const impactFilters = document.querySelectorAll('[data-impact-filter]');
+  const toggleImpactExpandBtn = document.getElementById('toggle-impact-expand');
+  let currentImpactFilter = 'all';
 
   function renderImpactDetail(metric) {
     if (!impactDetail || !metric) return;
+    const toneClass = metric.tone === 'emerald' ? 'is-emerald' : metric.tone === 'amber' ? 'is-amber' : '';
     impactDetail.innerHTML = `
-      <span class="bento-kicker mono">${metric.role}</span>
-      <div class="impact-detail-val mono">${metric.value}</div>
+      <div class="impact-detail-top">
+        <span class="bento-kicker mono">${metric.role}</span>
+        <span class="impact-bar-icon" aria-hidden="true">${TECH_ICONS[metric.icon] || TECH_ICONS.code}</span>
+      </div>
+      <div class="impact-detail-val mono ${toneClass}">${metric.value}</div>
       <h3 class="impact-detail-title">${metric.title}</h3>
       <p class="impact-detail-desc">${metric.desc}</p>
+      <div class="tech-list">
+        ${(metric.tags || []).map((t) => `<span class="tech-pill mono">${t}</span>`).join('')}
+      </div>
     `;
   }
 
-  function initImpactChart() {
+  function renderImpactChart() {
     if (!impactChart) return;
-    impactChart.innerHTML = IMPACT_METRICS.map(
-      (m, idx) => `
+    const visibleMetrics = IMPACT_METRICS.filter(
+      (m) => currentImpactFilter === 'all' || m.cat === currentImpactFilter
+    );
+
+    impactChart.innerHTML = visibleMetrics
+      .map((m, idx) => {
+        const barTone = m.tone === 'emerald' ? 'is-emerald' : m.tone === 'amber' ? 'is-amber' : 'is-accent';
+        const valTone = m.tone === 'emerald' ? 'is-emerald' : m.tone === 'amber' ? 'is-amber' : '';
+        return `
       <button type="button" class="impact-bar-btn ${idx === 0 ? 'is-active' : ''}" data-impact-id="${m.id}" role="listitem">
         <div class="impact-bar-head">
-          <span>${m.label}</span>
-          <span class="impact-bar-val mono">${m.value}</span>
+          <span class="impact-bar-label">
+            <span class="impact-bar-icon" aria-hidden="true">${TECH_ICONS[m.icon] || TECH_ICONS.code}</span>
+            <span>${m.label}</span>
+          </span>
+          <span class="impact-bar-val mono ${valTone}">${m.value}</span>
         </div>
         <div class="bar-track" aria-hidden="true">
-          <div class="bar-fill is-accent" style="--target: ${m.barPct}%"></div>
+          <div class="bar-fill ${barTone}" style="--target: ${m.barPct}%"></div>
         </div>
-      </button>`
-    ).join('');
+      </button>`;
+      })
+      .join('');
 
     const buttons = impactChart.querySelectorAll('.impact-bar-btn');
     buttons.forEach((btn) => {
       const activate = () => {
         buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
-        const metric = IMPACT_METRICS.find((m) => m.id === btn.dataset.impactId);
+        const metric = visibleMetrics.find((m) => m.id === btn.dataset.impactId);
         renderImpactDetail(metric);
       };
       btn.addEventListener('click', activate);
       btn.addEventListener('mouseenter', activate);
     });
 
-    renderImpactDetail(IMPACT_METRICS[0]);
+    if (visibleMetrics.length) {
+      renderImpactDetail(visibleMetrics[0]);
+    }
+  }
+
+  function syncImpactExpandAll() {
+    if (!toggleImpactExpandBtn || !impactBento) return;
+    const cards = Array.from(impactBento.querySelectorAll('.role-bento-card'));
+    const allExpanded = cards.length > 0 && cards.every((c) => c.classList.contains('is-expanded'));
+    toggleImpactExpandBtn.setAttribute('aria-expanded', String(allExpanded));
+    toggleImpactExpandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  }
+
+  function renderImpactBento() {
+    if (!impactBento) return;
+    const cardsHtml = IMPACT_BENTO_CARDS.map(
+      (c) => `
+      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" data-card-id="${c.id}">
+        <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
+          <div class="role-bento-top">
+            <div class="role-bento-title-row">
+              <span class="role-bento-icon" aria-hidden="true">${TECH_ICONS[c.icon] || TECH_ICONS.code}</span>
+              <div>
+                <span class="role-bento-kicker mono">${c.kicker}</span>
+                <h3 class="role-bento-title">${c.title}</h3>
+              </div>
+            </div>
+            <span class="role-bento-toggle" aria-hidden="true">${CHEVRON_SVG}</span>
+          </div>
+          <div class="role-bento-visual">${c.visual}</div>
+          <p class="role-bento-summary">${c.summary}</p>
+        </button>
+        <div class="role-bento-collapse" id="panel-${c.id}">
+          <div class="role-bento-collapse-inner">
+            <div class="role-bento-details">
+              <ul class="role-bento-points">
+                ${c.points.map((pt) => `<li>${pt}</li>`).join('')}
+              </ul>
+              <div class="tech-list">
+                ${c.tags.map((t) => `<span class="tech-pill mono">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>`
+    ).join('');
+
+    impactBento.innerHTML = `<div class="role-bento-grid is-animated">${cardsHtml}</div>`;
+
+    impactBento.querySelectorAll('.role-bento-card').forEach((card) => {
+      const trigger = card.querySelector('.role-bento-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          setCardExpanded(card, !card.classList.contains('is-expanded'));
+          syncImpactExpandAll();
+        });
+      }
+    });
+
+    syncImpactExpandAll();
+  }
+
+  function initImpactChart() {
+    impactFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentImpactFilter = btn.dataset.impactFilter || 'all';
+        impactFilters.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        renderImpactChart();
+      });
+    });
+
+    if (toggleImpactExpandBtn) {
+      toggleImpactExpandBtn.addEventListener('click', () => {
+        if (!impactBento) return;
+        const cards = Array.from(impactBento.querySelectorAll('.role-bento-card'));
+        const shouldExpand = !cards.every((c) => c.classList.contains('is-expanded'));
+        cards.forEach((c) => setCardExpanded(c, shouldExpand));
+        syncImpactExpandAll();
+      });
+    }
+
+    renderImpactChart();
+    renderImpactBento();
   }
 
   /* -------------------------------------------------------
@@ -1356,16 +2054,13 @@
   }
 
   /* -------------------------------------------------------
-     8. Projects — Expandable Bento Showcase
+     8. Projects — Expandable Bento Showcase (All 12 Visible)
      ------------------------------------------------------- */
   const projectsGrid = document.getElementById('projects-grid');
   const projectFilters = document.querySelectorAll('[data-project-filter]');
-  const toggleProjectsBtn = document.getElementById('toggle-projects-btn');
   const toggleProjectsExpandBtn = document.getElementById('toggle-projects-expand');
-  const projectsExpandWrap = document.getElementById('projects-expand-wrap');
 
   let currentProjectFilter = 'all';
-  let showAllProjects = false;
 
   function syncProjectsExpandAll() {
     if (!toggleProjectsExpandBtn || !projectsGrid) return;
@@ -1378,10 +2073,7 @@
   function renderProjects() {
     if (!projectsGrid) return;
     const cardsHtml = PROJECTS_DATA.map((p) => {
-      const visible =
-        currentProjectFilter === 'all'
-          ? showAllProjects || p.featured
-          : p.cat === currentProjectFilter;
+      const visible = currentProjectFilter === 'all' || p.cat === currentProjectFilter;
       return `
         <article class="role-bento-card ${p.wide ? 'is-wide' : ''}" data-card-id="${p.id}" ${visible ? '' : 'hidden'}>
           <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${p.id}">
@@ -1425,15 +2117,6 @@
       }
     });
 
-    if (projectsExpandWrap) {
-      projectsExpandWrap.hidden = currentProjectFilter !== 'all';
-    }
-    if (toggleProjectsBtn) {
-      toggleProjectsBtn.setAttribute('aria-expanded', String(showAllProjects));
-      toggleProjectsBtn.textContent = showAllProjects
-        ? 'Show Featured 6 Projects'
-        : `Show All ${PROJECTS_DATA.length} Projects`;
-    }
     syncProjectsExpandAll();
   }
 
@@ -1449,13 +2132,6 @@
         renderProjects();
       });
     });
-
-    if (toggleProjectsBtn) {
-      toggleProjectsBtn.addEventListener('click', () => {
-        showAllProjects = !showAllProjects;
-        renderProjects();
-      });
-    }
 
     if (toggleProjectsExpandBtn) {
       toggleProjectsExpandBtn.addEventListener('click', () => {
@@ -1661,6 +2337,7 @@
     initScrollTop();
     initModal();
     initCertChips();
+    initHeroInteractions();
     initSkills();
     initImpactChart();
     initExperience();
