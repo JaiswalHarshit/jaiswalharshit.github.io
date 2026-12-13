@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Route Not Found | Harshit Jaiswal</title>
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF'%3EHJ%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('hj_theme_override');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : ((new Date().getHours() >= 18 || new Date().getHours() < 6) ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        var h = new Date().getHours();
+        document.documentElement.setAttribute('data-theme', (h >= 18 || h < 6) ? 'dark' : 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .nf-shell {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 0;
+      overflow: hidden;
+    }
+    .nf-card {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .nf-code {
+      font-size: clamp(3.5rem, 2.5rem + 4vw, 5.25rem);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin: 0 0 0.75rem;
+    }
+    .nf-title {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+      font-weight: 800;
+    }
+    .nf-desc {
+      margin: 0 auto 1.6rem;
+      max-width: 44ch;
+      color: var(--text-secondary);
+    }
+    .nf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="nf-shell">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="container">
+      <div class="nf-card hero-stagger" style="--d: 0ms">
+        <div class="hero-eyebrow mono" style="margin-bottom: 1.1rem">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>HTTP 404 &middot; Pod Scaled Down</span>
+        </div>
+        <div class="nf-code mono hero-name-gradient">404</div>
+        <h1 class="nf-title">Looks like this route doesn&rsquo;t exist.</h1>
+        <p class="nf-desc">
+          The page you&rsquo;re looking for may have moved, or it never made it past code review. Let&rsquo;s get you back on track.
+        </p>
+        <div class="nf-actions">
+          <a href="./#career" class="btn btn-primary btn-glow">Return to Career Profile</a>
+          <a href="./#personal" class="btn btn-secondary">Visit Personal Space</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
