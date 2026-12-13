@@ -1547,6 +1547,9 @@
         history.pushState(null, '', targetHash);
       }
     }
+    if (typeof syncPersonalConsole === 'function') {
+      syncPersonalConsole();
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
@@ -2331,6 +2334,278 @@
     sectionMap.forEach((_, sec) => spy.observe(sec));
   }
 
+  /* -------------------------------------------------------
+     11. One-Click Copy Email + Toast Notification
+     ------------------------------------------------------- */
+  let toastTimer = null;
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add('is-shown'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-shown');
+      setTimeout(() => {
+        if (!toast.classList.contains('is-shown')) toast.hidden = true;
+      }, 280);
+    }, 2400);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function initCopyEmail() {
+    document.querySelectorAll('.js-copy-email').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email || 'jaiswalharshit98@gmail.com';
+        const copyIcon = btn.querySelector('.icon-copy');
+        const copiedIcon = btn.querySelector('.icon-copied');
+        const label = btn.querySelector('.copy-label');
+        const origText = label ? label.textContent : '';
+
+        try {
+          await copyText(email);
+          btn.classList.add('is-copied');
+          if (copyIcon) copyIcon.hidden = true;
+          if (copiedIcon) copiedIcon.hidden = false;
+          if (label) label.textContent = 'Copied!';
+          showToast(`Email copied: ${email}`);
+
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (copyIcon) copyIcon.hidden = false;
+            if (copiedIcon) copiedIcon.hidden = true;
+            if (label) label.textContent = origText;
+          }, 2000);
+        } catch (_) {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  }
+
+  /* -------------------------------------------------------
+     12. WAI-ARIA Keyboard Navigation for All Tablists
+     ------------------------------------------------------- */
+  function initTablistKeyboardNav() {
+    document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+      const getTabs = () => Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+      const syncTabIndex = () => {
+        const tabs = getTabs();
+        tabs.forEach((t) => {
+          t.setAttribute('tabindex', t.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+        });
+      };
+
+      tablist.addEventListener('click', () => requestAnimationFrame(syncTabIndex));
+
+      tablist.addEventListener('keydown', (e) => {
+        const tabs = getTabs();
+        if (!tabs.length) return;
+        const currentIdx = tabs.indexOf(document.activeElement);
+        if (currentIdx === -1) return;
+
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (currentIdx + 1) % tabs.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          nextIdx = 0;
+        } else if (e.key === 'End') {
+          nextIdx = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        e.preventDefault();
+        tabs[nextIdx].click();
+        tabs[nextIdx].focus();
+        syncTabIndex();
+      });
+
+      syncTabIndex();
+    });
+  }
+
+  /* -------------------------------------------------------
+     13. Interactive Personal Page Sneak-Peek Console (Auto-Loop)
+     ------------------------------------------------------- */
+  let syncPersonalConsole = null;
+
+  function initPersonalConsole() {
+    const outputEl = document.getElementById('console-output');
+    const counterEl = document.getElementById('console-counter');
+    const shuffleBtn = document.getElementById('personal-shuffle-btn');
+    const consoleCard = outputEl ? outputEl.closest('.personal-console') : null;
+    if (!outputEl || !shuffleBtn || !consoleCard) return;
+
+    const DURATION = 3800;
+    const lines = [
+      'initializing_fun_mode.sh --video-games --late-night-snacks',
+      'loading curated_rabbit_holes.json ... [42 tabs open]',
+      'deploying meeting_free_zone --uptime=100%',
+      'brewing weekend_playlist.mix --vibes=immaculate',
+      'packing visual_detours.gallery ... almost ready!'
+    ];
+
+    consoleCard.style.setProperty('--console-duration', `${DURATION}ms`);
+
+    let idx = 0;
+    let timerId = null;
+    let swapTimerId = null;
+    let rafA = null;
+    let rafB = null;
+    let startTime = 0;
+    let remaining = DURATION;
+    let isPaused = false;
+    let isRunning = false;
+
+    const isPersonalVisible = () =>
+      !prefersReducedMotion &&
+      Boolean(viewPersonal) &&
+      !viewPersonal.hidden &&
+      !document.hidden;
+
+    const clearPendingRafs = () => {
+      if (rafA) cancelAnimationFrame(rafA);
+      if (rafB) cancelAnimationFrame(rafB);
+      rafA = null;
+      rafB = null;
+    };
+
+    const restartProgressBar = () => {
+      clearPendingRafs();
+      consoleCard.classList.remove('is-running', 'is-paused');
+      // Double-rAF restarts CSS animation cleanly without forcing synchronous layout reflow
+      rafA = requestAnimationFrame(() => {
+        rafB = requestAnimationFrame(() => {
+          if (isRunning && !isPaused) {
+            consoleCard.classList.add('is-running');
+          }
+        });
+      });
+    };
+
+    const scheduleNext = (delay) => {
+      clearTimeout(timerId);
+      startTime = performance.now();
+      remaining = delay;
+      timerId = setTimeout(() => {
+        showLine(idx + 1);
+      }, delay);
+    };
+
+    const stopLoop = () => {
+      isRunning = false;
+      isPaused = false;
+      clearTimeout(timerId);
+      clearPendingRafs();
+      consoleCard.classList.remove('is-running', 'is-paused');
+    };
+
+    const startLoop = () => {
+      if (!isPersonalVisible()) {
+        stopLoop();
+        return;
+      }
+      isRunning = true;
+      isPaused = false;
+      restartProgressBar();
+      scheduleNext(DURATION);
+    };
+
+    const pauseLoop = () => {
+      if (!isRunning || isPaused) return;
+      isPaused = true;
+      clearTimeout(timerId);
+      remaining = Math.max(250, remaining - (performance.now() - startTime));
+      consoleCard.classList.add('is-paused');
+    };
+
+    const resumeLoop = () => {
+      if (!isRunning || !isPaused) return;
+      isPaused = false;
+      consoleCard.classList.remove('is-paused');
+      if (isPersonalVisible()) {
+        scheduleNext(remaining);
+      } else {
+        stopLoop();
+      }
+    };
+
+    const updateCounter = () => {
+      if (counterEl) {
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(lines.length).padStart(2, '0')}`;
+      }
+    };
+
+    const showLine = (i) => {
+      idx = i % lines.length;
+      clearTimeout(swapTimerId);
+
+      if (prefersReducedMotion) {
+        outputEl.textContent = lines[idx];
+        updateCounter();
+        return;
+      }
+
+      outputEl.classList.add('is-swapping');
+      swapTimerId = setTimeout(() => {
+        outputEl.textContent = lines[idx];
+        updateCounter();
+        outputEl.classList.remove('is-swapping');
+      }, 150);
+
+      if (isPersonalVisible()) {
+        startLoop();
+      }
+    };
+
+    shuffleBtn.addEventListener('click', () => showLine(idx + 1));
+
+    consoleCard.addEventListener('mouseenter', pauseLoop);
+    consoleCard.addEventListener('mouseleave', resumeLoop);
+    consoleCard.addEventListener('focusin', pauseLoop);
+    consoleCard.addEventListener('focusout', resumeLoop);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isPersonalVisible()) {
+        startLoop();
+      }
+    });
+
+    syncPersonalConsole = () => {
+      if (isPersonalVisible()) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+
+    syncPersonalConsole();
+  }
+
   function initMisc() {
     const avatarFrame = document.getElementById('avatar-frame');
     const avatarImg = avatarFrame ? avatarFrame.querySelector('.avatar-img') : null;
@@ -2355,6 +2630,9 @@
     initAwards();
     initScrollReveal();
     initSubnavSpy();
+    initCopyEmail();
+    initTablistKeyboardNav();
+    initPersonalConsole();
     initMisc();
   });
 })();
