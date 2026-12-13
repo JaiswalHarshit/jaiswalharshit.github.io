@@ -1416,68 +1416,10 @@ button {
 }
 
 /* =========================================================
-   04. Projects — Compact Clickable Tiles
+   04 & 05. Projects & Awards — Expandable Bento Cards
    ========================================================= */
-.tile-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-  gap: 0.9rem;
-}
-
-.project-tile {
-  text-align: left;
-  width: 100%;
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  transition: border-color 0.2s ease, transform 0.22s var(--ease-out), box-shadow 0.2s ease;
-}
-
-.project-tile:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.project-tile[hidden] { display: none; }
-
-.tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.tile-meta {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.tile-title {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.tile-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-}
-
-.tile-cta {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
+.role-bento-card[hidden] {
+  display: none;
 }
 
 .tech-list {
@@ -1503,38 +1445,91 @@ button {
 
 .expand-wrap[hidden] { display: none; }
 
-/* =========================================================
-   05. Awards — Interactive Trophy Shelf
-   ========================================================= */
-.trophy-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 0.8rem;
-}
-
-.trophy-tile {
-  text-align: left;
-  width: 100%;
-  padding: 0.95rem 1.05rem;
+/* Awards Scoreboard Strip */
+.awards-scoreboard {
+  padding: 1rem 1.2rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.1rem;
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.scoreboard-top {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.8rem;
-  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
 }
 
-.trophy-tile:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-2px);
+.scoreboard-counts,
+.scoreboard-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.trophy-tile[hidden] { display: none; }
+.score-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
 
+.score-chip.is-gold {
+  color: var(--gold);
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.score-chip.is-silver {
+  color: var(--silver);
+  background: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.score-chip.is-bronze {
+  color: var(--bronze);
+  background: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.28);
+}
+
+.stacked-bar {
+  display: flex;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.stacked-seg {
+  height: 100%;
+  width: 0;
+  transition: width 0.9s var(--ease-out);
+}
+
+.is-visible .stacked-seg {
+  width: var(--seg, 0%);
+}
+
+.stacked-seg.is-gold { background: var(--gold); }
+.stacked-seg.is-silver { background: var(--silver); }
+.stacked-seg.is-bronze { background: var(--bronze); }
+
+/* Tier-colored Medal Icons inside Expandable Award Bento Cards */
 .medal-badge {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.15rem;
+  height: 2.15rem;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
@@ -1561,22 +1556,30 @@ button {
   border-color: rgba(234, 88, 12, 0.3);
 }
 
-.trophy-copy {
-  min-width: 0;
-}
-
-.trophy-title {
-  display: block;
-  font-size: 0.88rem;
+.tier-tag {
+  font-size: 0.7rem;
   font-weight: 700;
-  line-height: 1.25;
+  padding: 0.18rem 0.52rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
 }
 
-.trophy-sub {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
+.tier-tag.is-gold {
+  color: var(--gold);
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.tier-tag.is-silver {
+  color: var(--silver);
+  background: rgba(148, 163, 184, 0.15);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.tier-tag.is-bronze {
+  color: var(--bronze);
+  background: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.28);
 }
 
 /* =========================================================
@@ -1840,6 +1843,7 @@ button {
   .bar-fill { width: var(--target, 0%); transition: none; }
   .gauge-fill { stroke-dashoffset: var(--dash-offset, 45.2); transition: none; }
   .rb-rank-bar { height: var(--h, 50%); transition: none; }
+  .stacked-seg { width: var(--seg, 0%); transition: none; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
