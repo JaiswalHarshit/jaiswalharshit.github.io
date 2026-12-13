@@ -166,10 +166,13 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(241, 245, 249, 0.96);
   border-bottom: 1px solid var(--border);
+  contain: layout style;
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(11, 15, 23, 0.95);
 }
 
 .header-inner {
@@ -466,68 +469,31 @@ button {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* Engineering Blueprint Dot Grid + Soft Drifting Aurora */
+/* Scroll Sentinels (Zero-Reflow IntersectionObserver Hooks) */
+.scroll-sentinel {
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* Lightweight Blueprint Dot Grid + Pre-Feathered Ambient Glow (Zero Blur Filter) */
 .hero-backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 75%, transparent 100%);
+  background-image:
+    radial-gradient(ellipse 48% 42% at 12% 8%, rgba(37, 99, 235, 0.13), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 88% 12%, rgba(124, 58, 237, 0.09), transparent 72%),
+    radial-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 [data-theme="dark"] .hero-backdrop {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-}
-
-.hero-aurora {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(72px);
-  opacity: 0.45;
-  will-change: transform;
-}
-
-.hero-aurora-1 {
-  top: -120px;
-  left: -80px;
-  width: 440px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 70%);
-  animation: auroraDriftA 14s ease-in-out infinite alternate;
-}
-
-.hero-aurora-2 {
-  top: -60px;
-  right: -100px;
-  width: 420px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.2), rgba(16, 185, 129, 0.14) 55%, transparent 72%);
-  animation: auroraDriftB 17s ease-in-out infinite alternate;
-}
-
-[data-theme="dark"] .hero-aurora {
-  opacity: 0.65;
-}
-
-[data-theme="dark"] .hero-aurora-1 {
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.26), transparent 70%);
-}
-
-[data-theme="dark"] .hero-aurora-2 {
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.22), rgba(52, 211, 153, 0.16) 55%, transparent 72%);
-}
-
-@keyframes auroraDriftA {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(48px, 28px, 0) scale(1.1); }
-}
-
-@keyframes auroraDriftB {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-44px, 34px, 0) scale(1.08); }
+  background-image:
+    radial-gradient(ellipse 50% 44% at 14% 8%, rgba(96, 165, 250, 0.16), transparent 72%),
+    radial-gradient(ellipse 46% 40% at 86% 12%, rgba(167, 139, 250, 0.13), transparent 72%),
+    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
 }
 
 .hero-container {
@@ -704,19 +670,11 @@ button {
   inset: 0;
   border-radius: 26px;
   padding: 2.5px;
-  background: linear-gradient(135deg, var(--accent), var(--purple), var(--emerald), var(--accent));
-  background-size: 250% 250%;
-  animation: ringShift 7s ease infinite;
+  background: linear-gradient(135deg, var(--accent), var(--purple), var(--emerald));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-
-@keyframes ringShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 .avatar-frame {
@@ -760,15 +718,12 @@ button {
   font-weight: 700;
   white-space: nowrap;
   color: var(--text);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 [data-theme="dark"] .orbit-chip {
-  background: rgba(17, 24, 39, 0.9);
   border-color: var(--border-strong);
 }
 
@@ -897,36 +852,66 @@ button {
   transform: translateX(120%);
 }
 
-/* Interactive Cursor Spotlight for GCP & Bento Cards */
-.js-spotlight-card {
+/* Unified GPU-Composited Sheen & Hover Lift Across All Tiles */
+.bento-card,
+.role-bento-card,
+.bg-tile,
+.footer-card,
+.gcp-cert-card {
   position: relative;
+  overflow: hidden;
+  contain: layout paint;
 }
 
-.js-spotlight-card::after {
+.bento-card::before,
+.role-bento-card::before,
+.bg-tile::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.34) 50%, transparent 68%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s var(--ease-out);
   pointer-events: none;
+  z-index: 2;
+}
+
+[data-theme="dark"] .bento-card::before,
+[data-theme="dark"] .role-bento-card::before,
+[data-theme="dark"] .bg-tile::before {
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.08) 50%, transparent 68%);
+}
+
+.bento-card:hover::before,
+.role-bento-card:hover::before,
+.bg-tile:hover::before {
+  transform: translate3d(120%, 0, 0);
+}
+
+.role-bento-card:hover,
+.bg-tile:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.bg-tile {
+  transition: transform 0.24s var(--ease-out), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+/* Staggered GPU Entrance Animation for Dynamically Rendered Bento Tiles */
+.role-bento-grid .role-bento-card {
   opacity: 0;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(37, 99, 235, 0.1),
-    transparent 70%
-  );
-  transition: opacity 0.25s ease;
+  transform: translate3d(0, 14px, 0);
+  animation: tileEnter 0.45s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
 }
 
-[data-theme="dark"] .js-spotlight-card::after {
-  background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(96, 165, 250, 0.14),
-    transparent 70%
-  );
-}
-
-.js-spotlight-card:hover::after {
-  opacity: 1;
+@keyframes tileEnter {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .gcp-cert-top {
@@ -2369,8 +2354,8 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .hero-stagger { opacity: 1; transform: none; transition: none; animation: none; will-change: auto; }
-  .avatar-orbit, .avatar-ring, .hero-aurora { animation: none; }
-  .cert-sheen { display: none; }
+  .avatar-orbit, .role-bento-grid .role-bento-card { animation: none; opacity: 1; transform: none; }
+  .cert-sheen, .bento-card::before, .role-bento-card::before, .bg-tile::before { display: none; }
   .bar-fill { width: var(--target, 0%); transition: none; }
   .gauge-fill { stroke-dashoffset: var(--dash-offset, 45.2); transition: none; }
   .rb-rank-bar { height: var(--h, 50%); transition: none; }
