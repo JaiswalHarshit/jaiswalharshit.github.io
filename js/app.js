@@ -1591,12 +1591,15 @@
     });
 
     const fab = document.getElementById('fab-top');
-    if (fab) {
-      const onScroll = () => {
-        fab.hidden = window.scrollY < 380;
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+    const topSentinel = document.getElementById('top-sentinel');
+    if (fab && topSentinel && 'IntersectionObserver' in window) {
+      const topObs = new IntersectionObserver(
+        (entries) => {
+          fab.hidden = entries[0].isIntersecting;
+        },
+        { rootMargin: '360px 0px 0px 0px', threshold: 0 }
+      );
+      topObs.observe(topSentinel);
     }
   }
 
@@ -1613,18 +1616,7 @@
   }
 
   function initHeroInteractions() {
-    // 1. Cursor spotlight tracking on GCP & Bento cards
-    if (!prefersReducedMotion) {
-      document.querySelectorAll('.js-spotlight-card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
-      });
-    }
-
-    // 2. Quick-jump domain pills activate the target Skills pillar tab
+    // 1. Quick-jump domain pills activate the target Skills pillar tab
     document.querySelectorAll('.js-domain-jump').forEach((link) => {
       link.addEventListener('click', () => {
         const targetTab = link.dataset.jumpSkill;
@@ -1699,8 +1691,8 @@
 
     const cardsHtml = cardsData
       .map(
-        (c) => `
-      <article class="role-bento-card ${c.span || 'is-wide'}" data-card-id="${c.id}">
+        (c, idx) => `
+      <article class="role-bento-card ${c.span || 'is-wide'}" style="--i: ${idx}" data-card-id="${c.id}">
         <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
           <div class="role-bento-top">
             <div class="role-bento-title-row">
@@ -1866,8 +1858,8 @@
   function renderImpactBento() {
     if (!impactBento) return;
     const cardsHtml = IMPACT_BENTO_CARDS.map(
-      (c) => `
-      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" data-card-id="${c.id}">
+      (c, idx) => `
+      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" style="--i: ${idx}" data-card-id="${c.id}">
         <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
           <div class="role-bento-top">
             <div class="role-bento-title-row">
@@ -1967,8 +1959,8 @@
 
     const cardsHtml = cardsData
       .map(
-        (c) => `
-      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" data-card-id="${c.id}">
+        (c, idx) => `
+      <article class="role-bento-card ${c.wide ? 'is-wide' : ''}" style="--i: ${idx}" data-card-id="${c.id}">
         <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${c.id}">
           <div class="role-bento-top">
             <div class="role-bento-title-row">
@@ -2072,10 +2064,12 @@
 
   function renderProjects() {
     if (!projectsGrid) return;
+    let visIdx = 0;
     const cardsHtml = PROJECTS_DATA.map((p) => {
       const visible = currentProjectFilter === 'all' || p.cat === currentProjectFilter;
+      const delayIdx = visible ? Math.min(visIdx++, 8) : 0;
       return `
-        <article class="role-bento-card ${p.wide ? 'is-wide' : ''}" data-card-id="${p.id}" ${visible ? '' : 'hidden'}>
+        <article class="role-bento-card ${p.wide ? 'is-wide' : ''}" style="--i: ${delayIdx}" data-card-id="${p.id}" ${visible ? '' : 'hidden'}>
           <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${p.id}">
             <div class="role-bento-top">
               <div class="role-bento-title-row">
@@ -2166,10 +2160,12 @@
 
   function renderAwards() {
     if (!awardsGrid) return;
+    let visIdx = 0;
     const cardsHtml = AWARDS_DATA.map((a) => {
       const visible = currentAwardFilter === 'all' || a.tier === currentAwardFilter;
+      const delayIdx = visible ? Math.min(visIdx++, 8) : 0;
       return `
-        <article class="role-bento-card ${a.wide ? 'is-wide' : ''}" data-card-id="${a.id}" ${visible ? '' : 'hidden'}>
+        <article class="role-bento-card ${a.wide ? 'is-wide' : ''}" style="--i: ${delayIdx}" data-card-id="${a.id}" ${visible ? '' : 'hidden'}>
           <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${a.id}">
             <div class="role-bento-top">
               <div class="role-bento-title-row">
@@ -2280,45 +2276,59 @@
       links.forEach((l) => l.classList.toggle('is-current', l === targetLink));
     };
 
-    const isAtPageBottom = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-
     const contactLink = links.find((l) => l.getAttribute('href') === '#contact') || links[links.length - 1];
+    let atBottom = false;
 
     // Highlight immediately on subnav click
     links.forEach((link) => {
       link.addEventListener('click', () => setCurrentLink(link));
     });
 
-    if ('IntersectionObserver' in window) {
-      const spy = new IntersectionObserver(
+    if (!('IntersectionObserver' in window)) return;
+
+    // Zero-reflow bottom sentinel to highlight Contact at footer
+    const bottomSentinel = document.getElementById('page-bottom-sentinel');
+    if (bottomSentinel) {
+      const bottomObs = new IntersectionObserver(
         (entries) => {
-          if (isAtPageBottom()) {
-            setCurrentLink(contactLink);
-            return;
-          }
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const active = sectionMap.get(entry.target);
-              if (active) setCurrentLink(active);
-            }
-          });
+          atBottom = entries[0].isIntersecting;
+          if (atBottom) setCurrentLink(contactLink);
         },
-        { rootMargin: '-22% 0px -68% 0px', threshold: 0 }
+        { rootMargin: '0px 0px 40px 0px', threshold: 0 }
       );
-      sectionMap.forEach((_, sec) => spy.observe(sec));
+      bottomObs.observe(bottomSentinel);
     }
 
-    // Ensure Contact highlights when scrolled to the bottom of the page
-    const onScrollBottomCheck = () => {
-      if (isAtPageBottom()) {
-        setCurrentLink(contactLink);
-      } else if (window.scrollY < 120) {
-        links.forEach((l) => l.classList.remove('is-current'));
-      }
-    };
-    window.addEventListener('scroll', onScrollBottomCheck, { passive: true });
-    onScrollBottomCheck();
+    // Zero-reflow top sentinel to clear highlights when back at hero
+    const topSentinel = document.getElementById('top-sentinel');
+    if (topSentinel) {
+      const topClearObs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !atBottom) {
+            links.forEach((l) => l.classList.remove('is-current'));
+          }
+        },
+        { rootMargin: '120px 0px 0px 0px', threshold: 0 }
+      );
+      topClearObs.observe(topSentinel);
+    }
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        if (atBottom) {
+          setCurrentLink(contactLink);
+          return;
+        }
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const active = sectionMap.get(entry.target);
+            if (active) setCurrentLink(active);
+          }
+        });
+      },
+      { rootMargin: '-22% 0px -68% 0px', threshold: 0 }
+    );
+    sectionMap.forEach((_, sec) => spy.observe(sec));
   }
 
   function initMisc() {
