@@ -531,34 +531,436 @@
   };
 
   const PROJECTS_DATA = [
-    { title: 'SDLC Agents Portal', meta: 'UKG · 2026', tag: 'AI & Agents', cat: 'ai', featured: true, desc: 'Built end-to-end Software Development Agents for developing new features and fixing customer issues across engineering workflows.', tech: ['Claude Code', 'Spring Boot'] },
-    { title: 'Rollback Crew', meta: 'UKG Aspire · Nov 2025', tag: '1st Place', cat: 'enterprise', featured: true, desc: 'Created a functioning prototype for Undo Termination—a customer-requested capability within UKG Pro Suite—judged live at UKG Aspire Conference in Las Vegas.', tech: ['.NET Framework', 'SQL Server'] },
-    { title: 'UKG Co-Pilot', meta: 'UKG 48 Hours · Jun 2025', tag: '1st Place', cat: 'ai', featured: true, desc: 'Voice-assisted AI agent built into the UKG Pro mobile app, allowing users to command their entire system and execute complex tasks through voice.', tech: ['Google Vertex AI', 'Redis', 'Spring Framework'] },
-    { title: 'Meeting Master', meta: 'UKG 48 Hours · Mar 2025', tag: 'AI & Agents', cat: 'ai', featured: true, desc: 'AI agent that records and transcribes meetings so users can query recordings afterward for clear, concise answers.', tech: ['Google Vertex AI', 'HTML/CSS', 'JavaScript'] },
-    { title: 'Jira Buddy', meta: 'UKG 48 Hours · Mar 2025', tag: 'AI & Agents', cat: 'ai', featured: true, desc: 'AI-powered Jira assistant integrated with UKG BryteHub and Jira to automate ticket creation and eliminate redundant manual tasks.', tech: ['UKG BryteHub Gen App', 'Jira'] },
-    { title: 'UKG TourMaster', meta: 'UKG 48 Hours · Oct 2024', tag: '1st Place', cat: 'enterprise', featured: true, desc: 'Analytics-driven UI wizard powered by Pendo showing interactive demos and tour videos to educate end users on product features.', tech: ['Pendo', 'Spring Framework'] },
-    { title: 'Ukrew Time-Off', meta: 'UKG 48 Hours · Apr 2024', tag: 'AI & Agents', cat: 'ai', featured: false, desc: 'MS Teams chat app providing a clean conversational interface to request and approve time-off without switching apps.', tech: ['Microsoft Copilot', 'MS 365 Apps', 'Spring Framework'] },
-    { title: 'Genie — GENai Experience', meta: 'UKG 48 Hours · Jan 2024', tag: 'AI & Agents', cat: 'ai', featured: false, desc: 'Interactive troubleshooting agent using Google Vertex AI to resolve user queries faster and shorten product Time To Value (TTV).', tech: ['Google Vertex AI', 'Spring Framework'] },
-    { title: 'Rehire Pioneers', meta: 'UKG Aspire · Nov 2023', tag: '2nd Place', cat: 'enterprise', featured: false, desc: 'Functioning prototype for Termination History in UKG Pro Suite, built and judged live by customers at UKG Aspire Conference.', tech: ['.NET Framework', 'SQL Server'] },
-    { title: 'AI Assisted Code Review', meta: 'UKG 48 Hours · Apr 2023', tag: 'AI & Agents', cat: 'ai', featured: false, desc: 'Automated Pull Request code review utility delivering actionable feedback to improve engineering code quality.', tech: ['OpenAI APIs', 'Python'] },
-    { title: 'Re-Imagined Commute', meta: 'UKG 48 Hours · Jan 2023', tag: '3rd Place', cat: 'enterprise', featured: false, desc: 'Web portal automating employee transport schedules to improve engagement and provide commute analytics.', tech: ['Spring Boot', 'Bootstrap'] },
-    { title: 'Smart India Hackathon Portal', meta: 'AICTE Finals · 2018', tag: 'National Finalist', cat: 'enterprise', featured: false, desc: 'Interactive web portal showcasing stories and curated information on Indian Trade History at the AICTE Software Edition Finals.', tech: ['HTML/CSS', 'JavaScript', 'SQL', 'PHP'] }
+    {
+      id: 'proj-sdlc',
+      wide: true,
+      icon: 'claude',
+      title: 'SDLC Agents Portal',
+      meta: 'UKG · 2026',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: true,
+      summary: 'End-to-end Software Development Agents automating new feature delivery and customer issue fixes.',
+      visual: `
+        <div class="rb-node-diagram mono" aria-hidden="true">
+          <span class="rb-node">Spec / Issue</span>
+          <span>&rarr;</span>
+          <span class="rb-node is-accent">Claude Agents</span>
+          <span>&rarr;</span>
+          <span class="rb-node">Feature / Fix</span>
+        </div>`,
+      points: [
+        'Built end-to-end <strong>Software Development Agents</strong> to accelerate developing new product features and resolving production customer issues.',
+        'Integrates <strong>Claude Code</strong> agent workflows with a <strong>Spring Boot</strong> backend portal.'
+      ],
+      tech: ['Claude Code', 'Spring Boot']
+    },
+    {
+      id: 'proj-rollback',
+      wide: true,
+      icon: 'code',
+      title: 'Rollback Crew',
+      meta: 'UKG Aspire · Nov 2025 · Las Vegas',
+      tag: '1st Place',
+      cat: 'enterprise',
+      featured: true,
+      summary: 'Customer-requested Undo Termination prototype in UKG Pro Suite — 1st Place at Aspire Live Hackathon.',
+      visual: `
+        <div class="rb-stat-row">
+          <span class="tier-tag is-gold mono">1st Place · Aspire Live</span>
+          <span class="bento-pill mono">Judged by Customers</span>
+        </div>
+        <div class="rb-node-diagram mono" aria-hidden="true">
+          <span class="rb-node">Termination</span>
+          <span>&rarr;</span>
+          <span class="rb-node is-accent">Undo Prototype</span>
+          <span>&rarr;</span>
+          <span class="rb-node">UKG Pro Suite</span>
+        </div>`,
+      points: [
+        'Created a functioning prototype for <strong>Undo Termination</strong>—one of the top ideas requested by customers within <strong>UKG Pro Suite</strong>—during UKG Aspire Conference.',
+        'Secured <strong>1st Place</strong> in the Aspire Live Hackathon (Las Vegas), judged live by UKG customers and UKG Technical Teams.'
+      ],
+      tech: ['.NET Framework', 'SQL Server']
+    },
+    {
+      id: 'proj-copilot',
+      wide: false,
+      icon: 'vertex',
+      title: 'UKG Co-Pilot',
+      meta: 'UKG 48 Hours · Jun 2025',
+      tag: '1st Place',
+      cat: 'ai',
+      featured: true,
+      summary: 'Voice-assisted AI agent inside the UKG Pro mobile app for hands-free system commands.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="tier-tag is-gold mono">1st Place · Team</span>
+          <span class="bento-pill mono">Voice AI Agent</span>
+        </div>`,
+      points: [
+        'Built a voice-assisted AI agent directly into the <strong>UKG Pro mobile app</strong>, enabling users to command their entire system and execute complex tasks purely through voice.',
+        'Secured <strong>1st Place</strong> in the June 2025 UKG 48 Hours Team event.'
+      ],
+      tech: ['Google Vertex AI Gen App', 'Redis', 'Spring Framework']
+    },
+    {
+      id: 'proj-meeting',
+      wide: false,
+      icon: 'vertex',
+      title: 'Meeting Master',
+      meta: 'UKG 48 Hours · Mar 2025',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: true,
+      summary: 'AI agent that records, transcribes, and answers follow-up questions from meetings.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">Record &amp; Transcribe</span>
+          <span class="bento-pill mono">Post-Meeting Q&amp;A</span>
+        </div>`,
+      points: [
+        'Built an AI agent that records and transcribes conversations and meetings.',
+        'Allows users to ask post-meeting questions against the recording and receive clear, concise answers.'
+      ],
+      tech: ['Google Vertex AI Gen App', 'HTML', 'CSS', 'JavaScript']
+    },
+    {
+      id: 'proj-jira',
+      wide: false,
+      icon: 'terminal',
+      title: 'Jira Buddy',
+      meta: 'UKG 48 Hours · Mar 2025',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: true,
+      summary: 'AI-powered Jira assistant automating ticket creation via UKG BryteHub.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">Auto Ticket Creation</span>
+          <span class="bento-pill mono">BryteHub + Jira</span>
+        </div>`,
+      points: [
+        'Built an AI-powered Jira assistant integrated with <strong>UKG BryteHub</strong> and <strong>Jira</strong>.',
+        'Automates the ticket creation process to eliminate redundant manual tasks.'
+      ],
+      tech: ['UKG BryteHub Gen App', 'Jira']
+    },
+    {
+      id: 'proj-tourmaster',
+      wide: false,
+      icon: 'grafana',
+      title: 'UKG TourMaster',
+      meta: 'UKG 48 Hours · Oct 2024',
+      tag: '1st Place',
+      cat: 'enterprise',
+      featured: true,
+      summary: 'Pendo analytics-driven UI wizard delivering interactive product demos and feature tours.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="tier-tag is-gold mono">1st Place · Explore</span>
+          <span class="bento-pill mono">Pendo UI Wizard</span>
+        </div>`,
+      points: [
+        'Built a UI wizard powered by <strong>Pendo</strong> analytics to present guided demos and tour videos educating end users on new feature releases and existing product capabilities.',
+        'Secured <strong>1st Place</strong> in the individual Explore Challenge (Oct 2024).'
+      ],
+      tech: ['Pendo', 'Spring Framework']
+    },
+    {
+      id: 'proj-ukrew',
+      wide: false,
+      icon: 'openai',
+      title: 'Ukrew Time-Off',
+      meta: 'UKG 48 Hours · Apr 2024',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: false,
+      summary: 'MS Teams chat app for requesting and approving time-off without switching portals.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">MS Teams Chat App</span>
+          <span class="bento-pill mono">Copilot + M365</span>
+        </div>`,
+      points: [
+        'Created an <strong>MS Teams</strong> chat app providing a clean conversational interface to request and approve time-off.',
+        'Eliminates the friction of navigating across multiple web pages and standalone apps.'
+      ],
+      tech: ['Microsoft Copilot', 'MS 365 Apps', 'Spring Framework']
+    },
+    {
+      id: 'proj-genie',
+      wide: false,
+      icon: 'vertex',
+      title: 'Genie — GENai Interactive Experience',
+      meta: 'UKG 48 Hours · Jan 2024',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: false,
+      summary: 'Interactive Vertex AI troubleshooting agent reducing issue resolution time and Time To Value.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">Troubleshooting AI</span>
+          <span class="bento-pill mono">Lower TTV</span>
+        </div>`,
+      points: [
+        'Built an interactive agent using <strong>Google Vertex AI</strong> to respond efficiently to users’ troubleshooting questions.',
+        'Shortens issue resolution cycles and reduces overall product <strong>Time To Value (TTV)</strong>.'
+      ],
+      tech: ['Google Vertex AI Gen App', 'Spring Framework']
+    },
+    {
+      id: 'proj-rehire',
+      wide: false,
+      icon: 'code',
+      title: 'Rehire Pioneers',
+      meta: 'UKG Aspire · Nov 2023 · Las Vegas',
+      tag: '2nd Place',
+      cat: 'enterprise',
+      featured: false,
+      summary: 'Customer-requested Termination History prototype in UKG Pro Suite — 2nd Place at Aspire 2023.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="tier-tag is-silver mono">2nd Place · Aspire Live</span>
+          <span class="bento-pill mono">Termination History</span>
+        </div>`,
+      points: [
+        'Created a functioning prototype for <strong>Termination History</strong>—a customer-requested idea within <strong>UKG Pro Suite</strong>—at UKG Aspire Conference 2023.',
+        'Secured <strong>2nd Place</strong> in Aspire Live Hackathon (Las Vegas), judged live by UKG customers and Technical Teams.'
+      ],
+      tech: ['.NET Framework', 'SQL Server']
+    },
+    {
+      id: 'proj-codereview',
+      wide: false,
+      icon: 'openai',
+      title: 'AI Assisted Code Review',
+      meta: 'UKG 48 Hours · Apr 2023',
+      tag: 'AI & Agents',
+      cat: 'ai',
+      featured: false,
+      summary: 'Automated Pull Request code review utility providing actionable code quality feedback.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="bento-pill mono">Automated PR Reviews</span>
+          <span class="bento-pill mono">OpenAI + Python</span>
+        </div>`,
+      points: [
+        'Built a utility to perform automated code reviews on Pull Requests.',
+        'Generates actionable feedback to continuously improve engineering code quality.'
+      ],
+      tech: ['OpenAI APIs', 'Python']
+    },
+    {
+      id: 'proj-commute',
+      wide: false,
+      icon: 'spring',
+      title: 'Re-Imagined Commute',
+      meta: 'UKG 48 Hours · Jan 2023',
+      tag: '3rd Place',
+      cat: 'enterprise',
+      featured: false,
+      summary: 'Employee transport scheduling portal with engagement tools and commute analytics.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="tier-tag is-bronze mono">3rd Place · Team</span>
+          <span class="bento-pill mono">Transport Analytics</span>
+        </div>`,
+      points: [
+        'Built a web portal automating employee transport schedules to improve workplace engagement and deliver operational analytics.',
+        'Developed as part of the Jan 2023 UKG 48 Hours team hackathon (Reimagined Workspaces, 3rd Place).'
+      ],
+      tech: ['Spring Boot', 'Bootstrap']
+    },
+    {
+      id: 'proj-sih',
+      wide: false,
+      icon: 'postgres',
+      title: 'Smart India Hackathon, Software Edition Finals',
+      meta: 'AICTE National Finals · 2018',
+      tag: 'National Finalist',
+      cat: 'enterprise',
+      featured: false,
+      summary: 'National finalist web portal showcasing stories and records of Indian Trade History.',
+      visual: `
+        <div class="rb-mini-pills">
+          <span class="tier-tag is-bronze mono">AICTE Finals 2018</span>
+          <span class="bento-pill mono">Indian Trade History</span>
+        </div>`,
+      points: [
+        'Built a web portal showcasing curated stories and historical information on <strong>Indian Trade History</strong>.',
+        'Qualified for the national <strong>Smart India Hackathon, Software Edition Finals (2018)</strong> organized by AICTE.'
+      ],
+      tech: ['HTML', 'CSS', 'JavaScript', 'SQL', 'PHP']
+    }
   ];
 
   const AWARDS_DATA = [
-    { title: 'APAC Brand Champion 2026', sub: 'UKG · Global Ambassador', tier: 'gold', desc: 'Selected as a global ambassador to connect, create, and collaborate—championing brand integrity, company pride, and culture across APAC.' },
-    { title: '1st Place — Aspire Live Hackathon', sub: 'Las Vegas · Nov 2025', tier: 'gold', desc: 'Secured 1st place for Rollback Crew at UKG Aspire Conference 2025, judged live by UKG customers and technical teams.' },
-    { title: '1st Place — UKG Co-Pilot', sub: '48 Hours · Jun 2025', tier: 'gold', desc: 'Secured 1st place in the team hackathon for developing UKG Co-Pilot, a voice-assisted AI Agent inside UKG Pro App.' },
-    { title: '1st Place — Explore Challenge', sub: '48 Hours · Oct 2024', tier: 'gold', desc: 'Secured 1st place in the individual competition leveraging Pendo analytics at UKG 48 Hours.' },
-    { title: 'CelebrateU! SILVER Award', sub: 'UKG · Production SRE', tier: 'silver', desc: 'Awarded for handling multiple late-night, highly escalated customer issues and delivering rapid RCAs and immediate relief.' },
-    { title: '2nd Place — Aspire Live Hackathon', sub: 'Las Vegas · Nov 2023', tier: 'silver', desc: 'Secured 2nd place for Rehire Pioneers at UKG Aspire Conference 2023, judged live by UKG customers and technical leadership.' },
-    { title: '2nd Place — AI Creative Writing', sub: '48 Hours · Apr 2024', tier: 'silver', desc: 'Secured 2nd place in the individual AI Creative Writing competition using Microsoft Copilot.' },
-    { title: 'CelebrateU! BRONZE — Payroll RCA', sub: 'UKG · Customer First', tier: 'bronze', desc: 'Awarded for identifying and fixing the root cause of a highly escalated, time-sensitive customer payroll issue with minimal disruption.' },
-    { title: 'CelebrateU! BRONZE — GitHub Actions', sub: 'UKG · CI/CD Migration', tier: 'bronze', desc: 'Awarded for migrating WFM deployment pipelines to GitHub Actions-based workflows ensuring stability and robustness.' },
-    { title: 'CelebrateU! BRONZE — GCP SaaS', sub: 'UKG · Growth Mindset', tier: 'bronze', desc: 'Awarded for single-handedly delivering a feature on a new codebase on time to accelerate customer movement to GCP SaaS.' },
-    { title: '3rd Place — AI Art Competition', sub: 'Google AI Judged · Apr 2023', tier: 'bronze', desc: 'Secured 3rd place in the individual AI Art competition judged by the Google AI Innovation Team.' },
-    { title: '3rd Place — Reimagined Workspaces', sub: '48 Hours · Jan 2023', tier: 'bronze', desc: 'Secured 3rd place in the team hackathon for developing a project on Reimagined Workspaces.' },
-    { title: 'Smart India Hackathon Finals', sub: 'AICTE National · 2018', tier: 'bronze', desc: 'National finalist in the annual Smart India Hackathon Software Edition organized by AICTE.' }
+    {
+      id: 'aw-brand',
+      wide: true,
+      tier: 'gold',
+      title: 'APAC Brand Champion 2026',
+      kicker: 'UKG · Global Ambassador',
+      summary: 'Selected as an APAC Brand Champion & earned the Brand Champions Special Recognition Award.',
+      pills: ['Global Ambassador', 'Brand Champions Special Recognition'],
+      points: [
+        'Selected as a UKG <strong>APAC Brand Champion (2026)</strong> and earned the <strong>Brand Champions Special Recognition Award</strong>.',
+        'Connects, creates, and collaborates as a global ambassador to champion brand integrity, foster company pride, and represent UKG culture in every interaction.'
+      ]
+    },
+    {
+      id: 'aw-aspire25',
+      wide: true,
+      tier: 'gold',
+      title: '1st Place — Aspire Live Hackathon 2025',
+      kicker: 'UKG Aspire Conference · Nov 2025 · Las Vegas',
+      summary: 'Won 1st place live in Las Vegas for Rollback Crew, judged by UKG customers and technical teams.',
+      pills: ['1st Place', 'Las Vegas', 'Rollback Crew', 'Judged Live by Customers'],
+      points: [
+        'Secured <strong>1st Place</strong> in the "Aspire Live Hackathon" held at <strong>UKG Aspire Conference 2025 in Las Vegas</strong>.',
+        'The winning project <strong>Rollback Crew</strong> (Undo Termination prototype) was judged live by UKG customers present at the conference and UKG Technical Teams.'
+      ]
+    },
+    {
+      id: 'aw-copilot',
+      wide: false,
+      tier: 'gold',
+      title: '1st Place — 48 Hours Team Hackathon (UKG Co-Pilot)',
+      kicker: 'UKG 48 Hours · Jun 2025',
+      summary: '1st Place in the team event for building the voice-assisted UKG Co-Pilot AI Agent.',
+      pills: ['1st Place · Team', 'Voice AI Agent'],
+      points: [
+        'Secured <strong>1st Place</strong> in the June 2025 UKG 48 Hours Team event.',
+        'Built <strong>UKG Co-Pilot</strong>, a voice-assisted AI Agent inside the UKG Pro App.'
+      ]
+    },
+    {
+      id: 'aw-explore',
+      wide: false,
+      tier: 'gold',
+      title: '1st Place — 48 Hours Explore Challenge',
+      kicker: 'UKG 48 Hours · Oct 2024',
+      summary: '1st Place in the individual Explore Challenge competition leveraging Pendo analytics.',
+      pills: ['1st Place · Individual', 'Pendo Analytics'],
+      points: [
+        'Secured <strong>1st Place</strong> in the "Explore Challenge" individual competition using <strong>Pendo</strong> at UKG 48 Hours (Oct 2024).'
+      ]
+    },
+    {
+      id: 'aw-silver',
+      wide: false,
+      tier: 'silver',
+      title: 'CelebrateU! SILVER Award — Production SRE',
+      kicker: 'UKG · Critical Customer Escalations',
+      summary: 'Recognized for resolving multiple late-night, highly escalated customer issues with rapid RCAs.',
+      pills: ['CelebrateU! Silver', 'Late-Night RCA'],
+      points: [
+        'Awarded the <strong>CelebrateU! SILVER Award</strong> for handling multiple late-night, highly escalated customer issues.',
+        'Delivered quick root-cause analyses (RCAs) and immediate relief to impacted enterprise customers.'
+      ]
+    },
+    {
+      id: 'aw-aspire23',
+      wide: false,
+      tier: 'silver',
+      title: '2nd Place — Aspire Live Hackathon 2023',
+      kicker: 'UKG Aspire Conference · Nov 2023 · Las Vegas',
+      summary: '2nd place live in Las Vegas for Rehire Pioneers, judged by UKG customers and technical teams.',
+      pills: ['2nd Place', 'Las Vegas', 'Rehire Pioneers'],
+      points: [
+        'Secured <strong>2nd Place</strong> in the "Aspire Live Hackathon" at <strong>UKG Aspire Conference 2023 in Las Vegas</strong>.',
+        'The project <strong>Rehire Pioneers</strong> (Termination History) was judged live by UKG customers and UKG Technical Teams.'
+      ]
+    },
+    {
+      id: 'aw-writing',
+      wide: false,
+      tier: 'silver',
+      title: '2nd Place — AI Creative Writing Competition',
+      kicker: 'UKG 48 Hours · Apr 2024',
+      summary: '2nd Place in the individual competition leveraging Microsoft Copilot.',
+      pills: ['2nd Place · Individual', 'Microsoft Copilot'],
+      points: [
+        'Secured <strong>2nd Place</strong> in the "AI Creative Writing Competition" for individuals using <strong>Microsoft Copilot</strong> at UKG 48 Hours (Apr 2024).'
+      ]
+    },
+    {
+      id: 'aw-bronze-payroll',
+      wide: false,
+      tier: 'bronze',
+      title: 'CelebrateU! BRONZE — Customer Payroll RCA',
+      kicker: 'UKG · Customer-First Mindset',
+      summary: 'Fixed a highly escalated, time-sensitive customer payroll issue with minimal disruption.',
+      pills: ['CelebrateU! Bronze', 'Customer-First'],
+      points: [
+        'Awarded for identifying and fixing the root cause of a highly escalated, time-sensitive issue impacting <strong>customer payroll</strong>.',
+        'Ensured timely resolution and minimal disruption, demonstrating a Customer-first mindset.'
+      ]
+    },
+    {
+      id: 'aw-bronze-cicd',
+      wide: false,
+      tier: 'bronze',
+      title: 'CelebrateU! BRONZE — GitHub Actions CI/CD',
+      kicker: 'UKG · WFM Deployment Migration',
+      summary: 'Migrated WFM deployments to GitHub Actions-based workflows for stability and robustness.',
+      pills: ['CelebrateU! Bronze', 'GitHub Actions'],
+      points: [
+        'Awarded for contributions toward migrating <strong>WFM deployment</strong> pipelines to <strong>GitHub Actions</strong>-based workflows.',
+        'Ensured long-term deployment stability and operational robustness.'
+      ]
+    },
+    {
+      id: 'aw-bronze-saas',
+      wide: false,
+      tier: 'bronze',
+      title: 'CelebrateU! BRONZE — GCP SaaS Delivery',
+      kicker: 'UKG · Growth Mindset & Agility',
+      summary: 'Single-handedly delivered a feature on a new codebase on time to accelerate GCP SaaS movement.',
+      pills: ['CelebrateU! Bronze', 'Growth Mindset'],
+      points: [
+        'Awarded for single-handedly delivering a feature on a brand-new codebase within timelines despite multiple challenges.',
+        'Accelerated customer movement to the <strong>GCP SaaS Model</strong>, demonstrating agility and a Growth mindset.'
+      ]
+    },
+    {
+      id: 'aw-aiart',
+      wide: false,
+      tier: 'bronze',
+      title: '3rd Place — AI Art Competition',
+      kicker: 'UKG 48 Hours · Apr 2023',
+      summary: '3rd Place in the individual AI Art competition judged by the Google AI Innovation Team.',
+      pills: ['3rd Place · Individual', 'Google AI Team Judged'],
+      points: [
+        'Secured <strong>3rd Place</strong> in the "AI Art Competition" for individuals at UKG 48 Hours (Apr 2023).',
+        'Judged directly by the <strong>Google AI Innovation Team</strong>.'
+      ]
+    },
+    {
+      id: 'aw-workspaces',
+      wide: false,
+      tier: 'bronze',
+      title: '3rd Place — Reimagined Workspaces',
+      kicker: 'UKG 48 Hours · Jan 2023',
+      summary: '3rd Place in the team hackathon for developing a project on Reimagined Workspaces.',
+      pills: ['3rd Place · Team', 'Reimagined Workspaces'],
+      points: [
+        'Secured <strong>3rd Place</strong> for developing a project on <strong>Reimagined Workspaces</strong> in the January 2023 UKG 48 Hours Team event.'
+      ]
+    },
+    {
+      id: 'aw-sih',
+      wide: false,
+      tier: 'bronze',
+      title: 'Smart India Hackathon — Software Edition Finals',
+      kicker: 'AICTE National Event · 2018',
+      summary: 'National finalist in the annual Smart India Hackathon Software Edition organized by AICTE.',
+      pills: ['National Finalist', 'AICTE 2018'],
+      points: [
+        'Selected as a national finalist in the <strong>Smart India Hackathon, Software Edition Finals (2018)</strong>—an annual national competition held by <strong>AICTE</strong>.'
+      ]
+    }
   ];
 
   /* -------------------------------------------------------
@@ -954,54 +1356,73 @@
   }
 
   /* -------------------------------------------------------
-     8. Projects — Compact Clickable Tiles + Modal
+     8. Projects — Expandable Bento Showcase
      ------------------------------------------------------- */
   const projectsGrid = document.getElementById('projects-grid');
   const projectFilters = document.querySelectorAll('[data-project-filter]');
   const toggleProjectsBtn = document.getElementById('toggle-projects-btn');
+  const toggleProjectsExpandBtn = document.getElementById('toggle-projects-expand');
   const projectsExpandWrap = document.getElementById('projects-expand-wrap');
 
   let currentProjectFilter = 'all';
   let showAllProjects = false;
 
+  function syncProjectsExpandAll() {
+    if (!toggleProjectsExpandBtn || !projectsGrid) return;
+    const visibleCards = Array.from(projectsGrid.querySelectorAll('.role-bento-card:not([hidden])'));
+    const allExpanded = visibleCards.length > 0 && visibleCards.every((c) => c.classList.contains('is-expanded'));
+    toggleProjectsExpandBtn.setAttribute('aria-expanded', String(allExpanded));
+    toggleProjectsExpandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  }
+
   function renderProjects() {
     if (!projectsGrid) return;
-    projectsGrid.innerHTML = PROJECTS_DATA.map((p, idx) => {
+    const cardsHtml = PROJECTS_DATA.map((p) => {
       const visible =
         currentProjectFilter === 'all'
           ? showAllProjects || p.featured
           : p.cat === currentProjectFilter;
-      const pills = p.tech
-        .slice(0, 3)
-        .map((t) => `<span class="tech-pill mono">${t}</span>`)
-        .join('');
       return `
-        <button type="button" class="project-tile" data-project-idx="${idx}" ${visible ? '' : 'hidden'}>
-          <div class="tile-top">
-            <span class="tile-meta mono">${p.meta}</span>
-            <span class="bento-pill mono">${p.tag}</span>
+        <article class="role-bento-card ${p.wide ? 'is-wide' : ''}" data-card-id="${p.id}" ${visible ? '' : 'hidden'}>
+          <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${p.id}">
+            <div class="role-bento-top">
+              <div class="role-bento-title-row">
+                <span class="role-bento-icon" aria-hidden="true">${TECH_ICONS[p.icon] || TECH_ICONS.code}</span>
+                <div>
+                  <span class="role-bento-kicker mono">${p.meta}</span>
+                  <h3 class="role-bento-title">${p.title}</h3>
+                </div>
+              </div>
+              <span class="role-bento-toggle" aria-hidden="true">${CHEVRON_SVG}</span>
+            </div>
+            <div class="role-bento-visual">${p.visual}</div>
+            <p class="role-bento-summary">${p.summary}</p>
+          </button>
+          <div class="role-bento-collapse" id="panel-${p.id}">
+            <div class="role-bento-collapse-inner">
+              <div class="role-bento-details">
+                <ul class="role-bento-points">
+                  ${p.points.map((pt) => `<li>${pt}</li>`).join('')}
+                </ul>
+                <div class="tech-list">
+                  ${p.tech.map((t) => `<span class="tech-pill mono">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
           </div>
-          <h3 class="tile-title">${p.title}</h3>
-          <div class="tile-footer">
-            <div class="tech-list">${pills}</div>
-            <span class="tile-cta mono">Details &rarr;</span>
-          </div>
-        </button>`;
+        </article>`;
     }).join('');
 
-    projectsGrid.querySelectorAll('.project-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const p = PROJECTS_DATA[Number(tile.dataset.projectIdx)];
-        if (p) {
-          openModal({
-            kicker: p.tag,
-            title: p.title,
-            meta: p.meta,
-            body: p.desc,
-            tags: p.tech
-          });
-        }
-      });
+    projectsGrid.innerHTML = `<div class="role-bento-grid is-animated">${cardsHtml}</div>`;
+
+    projectsGrid.querySelectorAll('.role-bento-card').forEach((card) => {
+      const trigger = card.querySelector('.role-bento-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          setCardExpanded(card, !card.classList.contains('is-expanded'));
+          syncProjectsExpandAll();
+        });
+      }
     });
 
     if (projectsExpandWrap) {
@@ -1013,6 +1434,7 @@
         ? 'Show Featured 6 Projects'
         : `Show All ${PROJECTS_DATA.length} Projects`;
     }
+    syncProjectsExpandAll();
   }
 
   function initProjects() {
@@ -1027,51 +1449,94 @@
         renderProjects();
       });
     });
+
     if (toggleProjectsBtn) {
       toggleProjectsBtn.addEventListener('click', () => {
         showAllProjects = !showAllProjects;
         renderProjects();
       });
     }
+
+    if (toggleProjectsExpandBtn) {
+      toggleProjectsExpandBtn.addEventListener('click', () => {
+        if (!projectsGrid) return;
+        const visibleCards = Array.from(projectsGrid.querySelectorAll('.role-bento-card:not([hidden])'));
+        const shouldExpand = !visibleCards.every((c) => c.classList.contains('is-expanded'));
+        visibleCards.forEach((c) => setCardExpanded(c, shouldExpand));
+        syncProjectsExpandAll();
+      });
+    }
+
     renderProjects();
   }
 
   /* -------------------------------------------------------
-     9. Awards — Interactive Trophy Shelf
+     9. Awards — Expandable Bento Trophy Shelf
      ------------------------------------------------------- */
   const awardsGrid = document.getElementById('awards-grid');
   const awardFilters = document.querySelectorAll('[data-award-filter]');
+  const toggleAwardsExpandBtn = document.getElementById('toggle-awards-expand');
   let currentAwardFilter = 'all';
 
   const MEDAL_SVG = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
 
+  function syncAwardsExpandAll() {
+    if (!toggleAwardsExpandBtn || !awardsGrid) return;
+    const visibleCards = Array.from(awardsGrid.querySelectorAll('.role-bento-card:not([hidden])'));
+    const allExpanded = visibleCards.length > 0 && visibleCards.every((c) => c.classList.contains('is-expanded'));
+    toggleAwardsExpandBtn.setAttribute('aria-expanded', String(allExpanded));
+    toggleAwardsExpandBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+  }
+
   function renderAwards() {
     if (!awardsGrid) return;
-    awardsGrid.innerHTML = AWARDS_DATA.map((a, idx) => {
+    const cardsHtml = AWARDS_DATA.map((a) => {
       const visible = currentAwardFilter === 'all' || a.tier === currentAwardFilter;
       return `
-        <button type="button" class="trophy-tile" data-award-idx="${idx}" ${visible ? '' : 'hidden'}>
-          <span class="medal-badge is-${a.tier}">${MEDAL_SVG}</span>
-          <span class="trophy-copy">
-            <span class="trophy-title">${a.title}</span>
-            <span class="trophy-sub mono">${a.sub}</span>
-          </span>
-        </button>`;
+        <article class="role-bento-card ${a.wide ? 'is-wide' : ''}" data-card-id="${a.id}" ${visible ? '' : 'hidden'}>
+          <button type="button" class="role-bento-trigger" aria-expanded="false" aria-controls="panel-${a.id}">
+            <div class="role-bento-top">
+              <div class="role-bento-title-row">
+                <span class="medal-badge is-${a.tier}" aria-hidden="true">${MEDAL_SVG}</span>
+                <div>
+                  <span class="role-bento-kicker mono">${a.kicker}</span>
+                  <h3 class="role-bento-title">${a.title}</h3>
+                </div>
+              </div>
+              <span class="role-bento-toggle" aria-hidden="true">${CHEVRON_SVG}</span>
+            </div>
+            <div class="role-bento-visual">
+              <div class="rb-mini-pills">
+                ${a.pills.map((pl, idx) => `<span class="${idx === 0 ? `tier-tag is-${a.tier}` : 'bento-pill'} mono">${pl}</span>`).join('')}
+              </div>
+            </div>
+            <p class="role-bento-summary">${a.summary}</p>
+          </button>
+          <div class="role-bento-collapse" id="panel-${a.id}">
+            <div class="role-bento-collapse-inner">
+              <div class="role-bento-details">
+                <ul class="role-bento-points">
+                  ${a.points.map((pt) => `<li>${pt}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>`;
     }).join('');
 
-    awardsGrid.querySelectorAll('.trophy-tile').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const a = AWARDS_DATA[Number(tile.dataset.awardIdx)];
-        if (a) {
-          openModal({
-            kicker: `${a.tier.toUpperCase()} Recognition`,
-            title: a.title,
-            meta: a.sub,
-            body: a.desc
-          });
-        }
-      });
+    awardsGrid.innerHTML = `<div class="role-bento-grid is-animated">${cardsHtml}</div>`;
+
+    awardsGrid.querySelectorAll('.role-bento-card').forEach((card) => {
+      const trigger = card.querySelector('.role-bento-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          setCardExpanded(card, !card.classList.contains('is-expanded'));
+          syncAwardsExpandAll();
+        });
+      }
     });
+
+    syncAwardsExpandAll();
   }
 
   function initAwards() {
@@ -1086,6 +1551,17 @@
         renderAwards();
       });
     });
+
+    if (toggleAwardsExpandBtn) {
+      toggleAwardsExpandBtn.addEventListener('click', () => {
+        if (!awardsGrid) return;
+        const visibleCards = Array.from(awardsGrid.querySelectorAll('.role-bento-card:not([hidden])'));
+        const shouldExpand = !visibleCards.every((c) => c.classList.contains('is-expanded'));
+        visibleCards.forEach((c) => setCardExpanded(c, shouldExpand));
+        syncAwardsExpandAll();
+      });
+    }
+
     renderAwards();
   }
 
