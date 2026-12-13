@@ -114,16 +114,22 @@
           </button>
         </div>
 
-        <!-- Theme Toggle -->
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Switch theme">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+        <!-- Light / Dark Theme Switcher -->
+        <div class="theme-switcher" id="theme-toggle" role="group" aria-label="Color theme">
+          <button type="button" class="theme-opt" data-theme-value="light" aria-pressed="false" aria-label="Light mode" title="Switch to light mode">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="theme-opt-label">Light</span>
+          </button>
+          <button type="button" class="theme-opt" data-theme-value="dark" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="theme-opt-label">Dark</span>
+          </button>
+        </div>
 
         <!-- Header Resume Download -->
         <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-primary btn-sm header-resume-btn">
@@ -137,18 +143,31 @@
       </nav>
     </div>
 
-    <!-- Career Section Subnav (Skills placed first) -->
+    <!-- Career Section Subnav -->
     <div class="subnav-wrap" id="career-subnav">
       <div class="container">
-        <nav class="subnav" aria-label="Career sections">
-          <a href="#skills" class="subnav-link">Skills</a>
-          <a href="#impact" class="subnav-link">Impact</a>
-          <a href="#experience" class="subnav-link">Experience</a>
-          <a href="#projects" class="subnav-link">Projects</a>
-          <a href="#awards" class="subnav-link">Awards</a>
-          <a href="#background" class="subnav-link">Background</a>
-          <a href="#contact" class="subnav-link">Contact</a>
-        </nav>
+        <div class="subnav-shell" id="subnav-shell">
+          <button type="button" class="subnav-arrow subnav-arrow-left" id="subnav-prev" aria-label="Scroll sections left" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <nav class="subnav" id="subnav-nav" aria-label="Career sections">
+            <a href="#overview" class="subnav-link is-current js-scroll-top">Overview</a>
+            <a href="#skills" class="subnav-link">Skills</a>
+            <a href="#impact" class="subnav-link">Impact</a>
+            <a href="#experience" class="subnav-link">Experience</a>
+            <a href="#projects" class="subnav-link">Projects</a>
+            <a href="#awards" class="subnav-link">Awards</a>
+            <a href="#background" class="subnav-link">Background</a>
+            <a href="#contact" class="subnav-link">Contact</a>
+          </nav>
+          <button type="button" class="subnav-arrow subnav-arrow-right" id="subnav-next" aria-label="Scroll sections right" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -161,7 +180,7 @@
     <div id="view-career" class="spa-view is-active" role="tabpanel" aria-labelledby="tab-career">
 
       <!-- HERO + 3x GCP CREDENTIAL SPOTLIGHT + VISUAL BENTO DASHBOARD -->
-      <section class="hero section" aria-labelledby="hero-heading">
+      <section class="hero section" id="overview" aria-labelledby="hero-heading">
         <!-- Lightweight Blueprint Dot Grid & Pre-Feathered Ambient Wash (Zero Blur Filter) -->
         <div class="hero-backdrop" aria-hidden="true"></div>
 
@@ -729,7 +748,14 @@
                 </svg>
                 <span>Connect on LinkedIn</span>
               </a>
-              <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-secondary">Download Resume PDF</a>
+              <a href="assets/Harshit_Jaiswal_Resume.pdf" download="Harshit_Jaiswal_Resume.pdf" class="btn btn-secondary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume PDF</span>
+              </a>
             </div>
           </div>
 
