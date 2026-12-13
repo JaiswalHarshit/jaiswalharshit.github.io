@@ -1476,9 +1476,9 @@
   }
 
   /* -------------------------------------------------------
-     1. Time-Based Dark Mode + Manual Toggle
+     1. Time-Based Dark Mode + Segmented Theme Switcher
      ------------------------------------------------------- */
-  const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeOptBtns = document.querySelectorAll('.theme-opt[data-theme-value]');
 
   function getTimeBasedTheme() {
     const hour = new Date().getHours();
@@ -1487,11 +1487,11 @@
 
   function applyTheme(theme, persist = false) {
     document.documentElement.setAttribute('data-theme', theme);
-    if (themeToggleBtn) {
-      const next = theme === 'dark' ? 'light' : 'dark';
-      themeToggleBtn.setAttribute('aria-label', `Switch to ${next} mode`);
-      themeToggleBtn.setAttribute('title', `Switch to ${next} mode`);
-    }
+    themeOptBtns.forEach((btn) => {
+      const active = btn.dataset.themeValue === theme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
     if (persist) {
       try {
         localStorage.setItem(THEME_STORAGE_KEY, theme);
@@ -1506,12 +1506,14 @@
     } catch (_) {}
     applyTheme(saved === 'light' || saved === 'dark' ? saved : getTimeBasedTheme(), false);
 
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'light';
-        applyTheme(current === 'dark' ? 'light' : 'dark', true);
+    themeOptBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.themeValue;
+        if (target === 'light' || target === 'dark') {
+          applyTheme(target, true);
+        }
       });
-    }
+    });
   }
 
   /* -------------------------------------------------------
@@ -2268,6 +2270,11 @@
     const links = Array.from(document.querySelectorAll('.subnav-link'));
     if (!links.length) return;
 
+    const subnavShell = document.getElementById('subnav-shell');
+    const subnavNav = document.getElementById('subnav-nav');
+    const prevBtn = document.getElementById('subnav-prev');
+    const nextBtn = document.getElementById('subnav-next');
+
     const sectionMap = new Map();
     links.forEach((link) => {
       const id = link.getAttribute('href')?.slice(1);
@@ -2275,10 +2282,29 @@
       if (section) sectionMap.set(section, link);
     });
 
-    const setCurrentLink = (targetLink) => {
-      links.forEach((l) => l.classList.toggle('is-current', l === targetLink));
+    const scrollLinkIntoSubnav = (targetLink) => {
+      if (!targetLink || !subnavNav) return;
+      if (subnavNav.scrollWidth <= subnavNav.clientWidth + 2) return;
+      const linkLeft = targetLink.offsetLeft;
+      const linkRight = linkLeft + targetLink.offsetWidth;
+      const viewLeft = subnavNav.scrollLeft;
+      const viewRight = viewLeft + subnavNav.clientWidth;
+      const pad = 34;
+      if (linkLeft < viewLeft + pad || linkRight > viewRight - pad) {
+        const centered = linkLeft - (subnavNav.clientWidth - targetLink.offsetWidth) / 2;
+        subnavNav.scrollTo({
+          left: Math.max(0, centered),
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      }
     };
 
+    const setCurrentLink = (targetLink) => {
+      links.forEach((l) => l.classList.toggle('is-current', l === targetLink));
+      if (targetLink) scrollLinkIntoSubnav(targetLink);
+    };
+
+    const overviewLink = links.find((l) => l.getAttribute('href') === '#overview') || links[0];
     const contactLink = links.find((l) => l.getAttribute('href') === '#contact') || links[links.length - 1];
     let atBottom = false;
 
@@ -2290,7 +2316,40 @@
       });
     });
 
+    // Tappable left/right scroll buttons for overflowing mobile subnav
+    if (subnavNav && prevBtn && nextBtn) {
+      const nudgeSubnav = (dir) => {
+        const step = Math.max(140, Math.round(subnavNav.clientWidth * 0.65));
+        subnavNav.scrollBy({
+          left: dir * step,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      };
+      prevBtn.addEventListener('click', () => nudgeSubnav(-1));
+      nextBtn.addEventListener('click', () => nudgeSubnav(1));
+    }
+
     if (!('IntersectionObserver' in window)) return;
+
+    // Zero-scroll-listener edge fade detection on first & last subnav items
+    if (subnavShell && subnavNav && links.length > 1) {
+      const firstLink = links[0];
+      const lastLink = links[links.length - 1];
+      const edgeObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === firstLink) {
+              subnavShell.classList.toggle('has-left-fade', !entry.isIntersecting);
+            } else if (entry.target === lastLink) {
+              subnavShell.classList.toggle('has-right-fade', !entry.isIntersecting);
+            }
+          });
+        },
+        { root: subnavNav, threshold: 0.98 }
+      );
+      edgeObs.observe(firstLink);
+      edgeObs.observe(lastLink);
+    }
 
     // Zero-reflow bottom sentinel to highlight Contact at footer
     const bottomSentinel = document.getElementById('page-bottom-sentinel');
@@ -2305,13 +2364,13 @@
       bottomObs.observe(bottomSentinel);
     }
 
-    // Zero-reflow top sentinel to clear highlights when back at hero
+    // Zero-reflow top sentinel to highlight Overview when back at hero
     const topSentinel = document.getElementById('top-sentinel');
     if (topSentinel) {
       const topClearObs = new IntersectionObserver(
         (entries) => {
           if (entries[0].isIntersecting && !atBottom) {
-            links.forEach((l) => l.classList.remove('is-current'));
+            setCurrentLink(overviewLink);
           }
         },
         { rootMargin: '120px 0px 0px 0px', threshold: 0 }
