@@ -326,10 +326,17 @@ button {
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.subnav-link:hover,
 .subnav-link.is-current {
   color: var(--accent);
   background: var(--accent-soft);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .subnav-link:not(.is-current):hover {
+    color: var(--text);
+    background: var(--bg-subtle);
+  }
 }
 
 /* =========================================================
