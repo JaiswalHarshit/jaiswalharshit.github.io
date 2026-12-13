@@ -315,7 +315,7 @@
       </section>
 
       <!-- ======================================================
-           03. EXPERIENCE — INTERACTIVE UKG STEPPER + IMPACT TILES
+           03. EXPERIENCE — EXPANDABLE BENTO CAREER PROGRESSION
            ====================================================== -->
       <section class="section" id="experience" aria-labelledby="experience-heading">
         <div class="container">
@@ -324,36 +324,46 @@
               <span class="section-kicker mono">03 / Career Progression</span>
               <h2 id="experience-heading" class="section-title">Ultimate Kronos Group (UKG)</h2>
             </div>
-            <span class="tenure-pill mono">Aug 2020 &ndash; Present &middot; Noida (Hybrid)</span>
+            <div class="exp-header-controls">
+              <span class="tenure-pill mono">Aug 2020 &ndash; Present &middot; Noida (Hybrid)</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="toggle-role-expand" aria-expanded="false">
+                Expand All
+              </button>
+            </div>
           </div>
 
-          <!-- Clickable Career Progression Stepper -->
-          <div class="role-stepper reveal" role="tablist" aria-label="UKG roles" id="role-stepper">
-            <button type="button" class="role-step is-active" role="tab" aria-selected="true" data-role="lead">
-              <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-info">
-                <strong>Lead Software Engineer</strong>
-                <span class="mono">Jan 2025 &ndash; Present</span>
-              </span>
-            </button>
-            <button type="button" class="role-step" role="tab" aria-selected="false" data-role="senior">
-              <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-info">
-                <strong>Senior Software Engineer</strong>
-                <span class="mono">Jul 2022 &ndash; Dec 2024</span>
-              </span>
-            </button>
-            <button type="button" class="role-step" role="tab" aria-selected="false" data-role="se">
-              <span class="step-dot" aria-hidden="true"></span>
-              <span class="step-info">
-                <strong>Software Engineer</strong>
-                <span class="mono">Aug 2020 &ndash; Jun 2022</span>
-              </span>
-            </button>
+          <!-- Connected Career Progression Timeline Stepper -->
+          <div class="role-stepper-wrap reveal">
+            <div class="role-stepper" role="tablist" aria-label="UKG career progression" id="role-stepper">
+              <button type="button" class="role-step is-active" role="tab" aria-selected="true" data-role="lead">
+                <span class="step-node" aria-hidden="true">03</span>
+                <span class="step-info">
+                  <strong>Lead Software Engineer</strong>
+                  <span class="mono">Jan 2025 &ndash; Present</span>
+                </span>
+                <span class="step-badge mono">Current</span>
+              </button>
+              <button type="button" class="role-step" role="tab" aria-selected="false" data-role="senior">
+                <span class="step-node" aria-hidden="true">02</span>
+                <span class="step-info">
+                  <strong>Senior Software Engineer</strong>
+                  <span class="mono">Jul 2022 &ndash; Dec 2024</span>
+                </span>
+                <span class="step-badge mono">2.5 yrs</span>
+              </button>
+              <button type="button" class="role-step" role="tab" aria-selected="false" data-role="se">
+                <span class="step-node" aria-hidden="true">01</span>
+                <span class="step-info">
+                  <strong>Software Engineer</strong>
+                  <span class="mono">Aug 2020 &ndash; Jun 2022</span>
+                </span>
+                <span class="step-badge mono">2 yrs</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Visual Impact Tiles + Optional Deep-Dive Drawer -->
-          <div id="role-stage" class="role-stage reveal" role="tabpanel"></div>
+          <!-- Expandable Bento Dashboard for Selected Role -->
+          <div id="role-stage" class="role-stage reveal" role="tabpanel" aria-live="polite"></div>
         </div>
       </section>
 
